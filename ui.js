@@ -116,6 +116,7 @@
     const length = frames.length;
     gallery.hidden = length === 0;
     grid.classList.toggle('pd-no-gallery', !length);
+    dialog.classList.toggle('pd-text-only', !length);
     if (!length) return;
     index = ((at % length) + length) % length;
     const frame = frames[index];
