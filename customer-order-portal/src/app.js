@@ -15,14 +15,16 @@ function render() {
   set('processing-badge', stage.badge);
   $('processing-badge').dataset.stage = stage.key;
   set('action-title', stage.next);
-  set('action-detail', stage.detail);
+  const counts = `Подобрано ${summary.matched} из ${summary.count}. `;
+  set('action-detail', stage.hasMatches ? counts + stage.detail : stage.detail);
   $('next-action').dataset.stage = stage.key;
   const stepEls = stages.map((step, index) => {
-    const li = create('li', index < stageIndex ? 'complete' : index === stageIndex ? 'current' : 'future');
+    const partial = step.key === 'matching' && index < stageIndex && summary.pending > 0;
+    const li = create('li', partial ? 'partial' : index < stageIndex ? 'complete' : index === stageIndex ? 'current' : 'future');
     if (index === stageIndex) li.setAttribute('aria-current', 'step');
-    const marker = create('span', 'step-marker', index < stageIndex ? '✓' : String(index + 1)); marker.setAttribute('aria-hidden', 'true');
+    const marker = create('span', 'step-marker', partial ? '◐' : index < stageIndex ? '✓' : String(index + 1)); marker.setAttribute('aria-hidden', 'true');
     const name = create('span', 'step-name', step.label);
-    const status = create('span', 'step-status', index < stageIndex ? 'Завершено' : index === stageIndex ? 'Текущий этап' : 'Далее');
+    const status = create('span', 'step-status', partial ? `${summary.matched} из ${summary.count} · частично` : index < stageIndex ? 'Завершено' : index === stageIndex ? 'Текущий этап' : 'Далее');
     const labels = create('div', 'step-labels'); labels.append(name, status); li.append(marker, labels); return li;
   });
   $('steps').replaceChildren(...stepEls);
@@ -36,11 +38,13 @@ function render() {
   set('summary-label', stage.key === 'invoice' ? 'Сумма по учебному счёту' : 'Предварительный итог по подобранным позициям');
   set('order-total', summary.matched ? money(summary.total) : 'Не рассчитано');
   set('picked-summary', `${summary.matched} из ${summary.count}`); set('pending-summary', String(summary.pending));
-  set('total-note', summary.matched ? 'Последняя позиция не включена в итог. Сумма всей заявки может измениться после подбора.' : 'Стоимость появится после подбора товаров. Ожидающие позиции не считаются бесплатными.');
+  set('total-note', summary.matched ? (summary.pending ? 'Ожидающие позиции не включены в итог. Сумма всей заявки может измениться после подбора.' : 'Все позиции включены в итог.') : 'Стоимость появится после подбора товаров. Ожидающие позиции не считаются бесплатными.');
   set('payment-status', order.paymentStatus === 'unpaid' ? 'Не оплачено' : 'Статус неизвестен');
   set('invoice-number', stage.invoiceAvailable ? `№ ${order.invoice.number} · PDF` : 'Документ пока недоступен');
   const link = $('invoice-link'); link.hidden = !stage.invoiceAvailable;
-  set('invoice-note', stage.invoiceAvailable ? (stage.key === 'invoice' ? 'Учебный счёт включает 9 подобранных позиций. Оставшаяся позиция не включена.' : 'Предварительный учебный счёт по 9 подобранным позициям. Не является подтверждением выставления счёта.') : 'Документ появится после подбора товаров.');
+  set('invoice-link-label', stage.key === 'invoice' ? 'Скачать учебный счёт' : 'Скачать образец счёта');
+  const invoiceScope = `Позиций в документе: ${summary.matched} из ${summary.count}.`;
+  set('invoice-note', stage.invoiceAvailable ? (stage.key === 'invoice' ? invoiceScope + ' Только согласованная часть.' : invoiceScope + ' Образец не подтверждает выставление счёта.') : 'Документ появится после подбора товаров.');
   set('payer-name', order.payer.name);
   const fields = [['ИНН', order.payer.inn], ['КПП', order.payer.kpp], ['Адрес', order.payer.address], ['Электронная почта', order.payer.email]];
   $('payer-details').replaceChildren(...fields.map(([name, value]) => { const el = create('div'); el.append(create('dt', '', name), create('dd', '', value)); return el; }));
@@ -73,12 +77,14 @@ function renderItems() {
 function resetFilters() { filter = 'all'; $('search').value = ''; }
 async function load() {
   $('loading').hidden = false; $('error').hidden = true; $('portal').hidden = true; $('scenario').disabled = true;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
   try {
-    const response = await fetch(new URL('../assets/order.json', import.meta.url));
+    const response = await fetch(new URL('../assets/order.json', import.meta.url), { signal: controller.signal });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     order = validateOrder(await response.json());
     render(); $('loading').hidden = true; $('portal').hidden = false; $('scenario').disabled = false;
-  } catch (error) { console.error('Unable to load order:', error.message); $('loading').hidden = true; $('error').hidden = false; }
+  } catch (error) { console.error('Unable to load order:', error.message); $('loading').hidden = true; $('error').hidden = false; } finally { clearTimeout(timeout); }
 }
 $('scenario').replaceChildren(...stages.map((s, i) => { const opt = create('option','',s.label); opt.value = String(i); return opt; }));
 $('scenario').value = String(stageIndex);
