@@ -1,62 +1,110 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#100d19" name="theme-color"/>
-<meta content="Портфолио Василия Осипова. Telegram-боты для записи, заявок, диалогов и работы с инструкциями. Реальные экраны проектов и игра Fortress." name="description"/>
-<title>Ответы по рабочим инструкциям · Василий Осипов</title>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142320'/%3E%3Cpath d='M6 7h15v12h-9l-6 4zM24 12h2v14l-5-4h-6' fill='none' stroke='%23c5e6ad' stroke-width='1.7'/%3E%3C/svg%3E" rel="icon"/>
-
-
-<link href="../style.css" rel="stylesheet"/><link href="../dialog.css" rel="stylesheet"/><link href="../css/base.css" rel="stylesheet"/><link href="../css/layout.css" rel="stylesheet"/><link href="../css/components.css" rel="stylesheet"/><link href="../css/sections.css" rel="stylesheet"/><link href="../css/responsive.css" rel="stylesheet"/><link href="../classic.css" rel="stylesheet"/></head>
-<body class="classic classic-detail" id="top"><div class="site-bg"></div><div class="site-noise"></div><div class="orb orb--one"></div><div class="orb orb--two"></div><header class="header" id="header">
-<div class="container header__inner">
-<a class="brand" href="../index.html#top"><span aria-hidden="true" class="brand__mark">&lt;/&gt;</span>
-<span class="brand__text"><span class="brand__title">VASILII OSIPOV</span><span class="brand__sub">AI Automation Developer</span></span>
-</a>
-<nav aria-label="Основная навигация" class="nav">
-<a href="../index.html#works">Работы</a><a href="../index.html#contact">Контакты</a>
-</nav>
-<a class="header__cta" href="../index.html#contact">Связаться</a>
-</div>
-</header>
-<main class="knowledge-page wrap">
-<a class="back" href="../index.html#card-knowledge">Все работы</a>
-<section aria-labelledby="knowledge-title" class="knowledge-hero">
-<div>
-<h1 id="knowledge-title">Ответы по рабочим инструкциям</h1>
-<p class="knowledge-lede">Сотрудник задаёт вопрос в Telegram и сразу видит ответ и пункт инструкции.</p>
-<div class="actions"><a class="btn btn--primary" href="https://t.me/CVmorion">Обсудить задачу</a></div>
-<p class="knowledge-scope">Можно начать с одной инструкции и вопросов, которые команда задаёт чаще всего.</p>
-</div>
-<div class="demo-chat">
-<div class="demo-chat__head"><strong>Помощник команды</strong><span>Интерактивный пример на учебных данных</span></div>
-<div aria-live="polite" class="demo-chat__messages">
-<p class="demo-chat__question">Как перенести визит клиента?</p>
-<div class="demo-chat__answer">
-<p>Напишите администратору и укажите имя клиента, номер записи и желаемый день. Новая дата согласована после подтверждения администратора.</p>
-<a class="demo-chat__source" href="../assets/visit-instructions.txt">Учебная инструкция, пункт 4</a>
-</div>
-</div>
-<div aria-label="Примеры рабочих вопросов" class="demo-chat__choices" role="group">
-<button aria-pressed="true" data-example="visit" type="button">Перенос визита</button>
-<button aria-pressed="false" data-example="access" type="button">Доступ к сервису</button>
-<button aria-pressed="false" data-example="leave" type="button">Отпуск</button>
-</div>
-</div>
-</section>
-<div class="knowledge-details">
-<section>
-<h2>Зачем это команде</h2>
-<p>Сотрудник может сам проверить правило перед ответом клиенту. Новичку проще разобраться в порядке действий, а опытным коллегам реже приходится разбирать одни и те же вопросы.</p>
-</section>
-<section>
-<h2>Что проверено в проекте</h2>
-<p>Загрузка текстовой инструкции, поиск нужного фрагмента и ответ модели Яндекса. Можно открыть <a href="../examples/knowledge-ai.html">запись проверки с полным ответом</a>.</p>
-</section>
-</div>
-</main>
-<script defer="" src="../knowledge-preview.js"></script>
-<script defer="" src="../classic-motion.js"></script></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Помощник по инструкциям · Василий Осипов</title>
+    <meta
+      name="description"
+      content="Сотрудник хочет узнать, что написать администратору при переносе визита. Ему нужен точный пункт, чтобы проверить формулировку."
+    />
+    <meta name="theme-color" content="#f8f9fc" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="../assets/vasilii.webp" />
+    <link rel="stylesheet" href="../folio.css" />
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">К содержанию</a>
+    <header class="wrap bar" id="header">
+      <a href="../index.html#top" class="brand"
+        ><img src="../images/port1.jpg" width="39" height="39" alt="" />Василий Осипов</a
+      >
+      <nav aria-label="Навигация">
+        <a href="../index.html#works">Проекты</a><a href="../index.html#about">Обо мне</a
+        ><a href="https://github.com/XolldaVeres"
+          >GitHub
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg></a
+        ><a href="#contact">Контакты</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap page">
+      <a class="back" href="../index.html#card-knowledge">← К работам</a>
+      <h1>Помощник по инструкциям</h1>
+      <p class="lead">
+        Сотрудник хочет узнать, что написать администратору при переносе визита. Ему нужен точный
+        пункт, чтобы проверить формулировку.
+      </p>
+      <div class="links">
+        <a href="../lab/punkt/" class="textlink">Поиск по тексту</a
+        ><a href="../examples/knowledge-ai.html" class="textlink">Пример ответа YandexGPT</a>
+      </div>
+      <article class="prose">
+        <h2>Как увидеть источник</h2>
+        <p>
+          В KnowledgePilot владелец загружает документ. При повторной загрузке тот же текст не
+          добавляется второй раз. Бот показывает найденный фрагмент, который открывается отдельной
+          командой. Чтение базы по умолчанию закрыто для посторонних.
+        </p>
+        <p>
+          В локальной проверке по одной инструкции нашлись ответы о переносе, сроках ответа и
+          подтверждении. Вопрос об отпуске остался без ответа. Ниже можно сравнить отдельный
+          браузерный поиск по четырём пунктам и сохранённый вызов YandexGPT.
+        </p>
+      </article>
+      <div class="links" style="margin-top: 32px">
+        <a class="btn primary" href="https://t.me/CVmorion"
+          >Обсудить похожую задачу
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg></a
+        ><a href="../index.html#works" class="textlink">К другим проектам</a>
+      </div>
+    </main>
+    <footer class="footer" id="contact">
+      <div class="wrap">
+        <div class="pair">
+          <div>
+            <h2 id="contact-heading">Обсудим задачу?</h2>
+            <p>
+              Напишите, где сейчас теряется время и что должно получиться в конце. Можно начать с
+              одного примера.
+            </p>
+          </div>
+          <a class="btn" href="https://t.me/CVmorion"
+            >Telegram · @CVmorion
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
+        </div>
+        <div class="pair under">
+          <a href="../index.html#top">Василий Осипов ↑</a><span>Хабаровск · Удалённо</span
+          ><a href="https://github.com/XolldaVeres"
+            >GitHub
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

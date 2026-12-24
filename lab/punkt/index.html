@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Пункт · Василий Осипов</title>
+    <meta
+      name="description"
+      content="Задайте вопрос инструкции. Получите подходящий абзац целиком и проверьте, о том ли он, что вам нужно."
+    />
+    <meta name="theme-color" content="#f8f9fc" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="../../assets/vasilii.webp" />
+    <link rel="stylesheet" href="../../folio.css" />
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">К содержанию</a>
+    <header class="wrap bar" id="header">
+      <a href="../../index.html#top" class="brand"
+        ><img src="../../images/port1.jpg" width="39" height="39" alt="" />Василий Осипов</a
+      >
+      <nav aria-label="Навигация">
+        <a href="../../index.html#works">Проекты</a><a href="../../index.html#about">Обо мне</a
+        ><a href="https://github.com/XolldaVeres"
+          >GitHub
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg></a
+        ><a href="#contact">Контакты</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap page">
+      <a class="back" href="../../index.html#card-punkt">← К проектам</a>
+      <h1>Пункт</h1>
+      <p class="lead">
+        Задайте вопрос инструкции. Получите подходящий абзац целиком и проверьте, о том ли он, что
+        вам нужно.
+      </p>
+      <div class="links">
+        <a
+          href="https://github.com/XolldaVeres/XolldaVeres.github.io/tree/main/lab/punkt"
+          class="textlink"
+          >Код и тесты на GitHub
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg></a
+        ><a class="textlink" href="#quality">Ошибки поиска ↓</a>
+      </div>
+
+      <section class="panel">
+        <h2>Поиск по документу</h2>
+        <p class="note">
+          По умолчанию открыты четыре пункта учебной инструкции. Поиск работает локально, без
+          обращения к модели.
+        </p>
+        <form id="search" class="find">
+          <label
+            >Ваш вопрос<input
+              id="question"
+              maxlength="600"
+              required
+              value="Куда отдать чеки после возвращения из поездки?" /></label
+          ><button class="primary">Найти абзац</button>
+        </form>
+        <div class="inline" id="suggest">
+          <button>За сколько дней согласовать отпуск?</button
+          ><button>Можно передать пароль?</button><button>Где парковка?</button>
+        </div>
+        <div id="matches" aria-live="polite"></div>
+        <details id="doc">
+          <summary>Открыть инструкцию или вставить свой текст</summary>
+          <label
+            >Текст с пустой строкой между абзацами<textarea
+              id="content"
+              rows="8"
+              maxlength="200000"
+            ></textarea>
+          </label>
+          <input aria-label="Текстовый документ" id="readFile" type="file" accept=".txt,.md" />
+          <div class="inline">
+            <button id="use">Искать по этому тексту</button
+            ><button id="reset">Вернуть пример</button>
+          </div>
+          <p class="note">
+            Текст остаётся в этой вкладке. До 200 000 символов в UTF-8. Для проверки используйте
+            обезличенные данные.
+          </p>
+          <div id="sources"></div>
+        </details>
+      </section>
+      <section class="panel" id="quality">
+        <h2>Что пропустил поиск</h2>
+        <p class="note">
+          В 26 учебных вопросах заранее отмечены нужные пункты. Балл засчитывается только при
+          полном совпадении списка, включая отсутствие ответа.
+        </p>
+        <div id="stats" class="kpis"></div>
+        <p>
+          Слова приводятся к близкой форме, учитываются синонимы и частота слов по абзацам. Словарь
+          настраивался на этой инструкции. На другом документе качество может измениться.
+        </p>
+        <div class="inline"><button id="more">Все 26 вопросов</button></div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Вопрос</th>
+                <th>Нужно</th>
+                <th>Нашлось</th>
+                <th>Без словаря</th>
+              </tr>
+            </thead>
+            <tbody id="lines"></tbody>
+          </table>
+        </div>
+        <p class="small">
+          Прочерк означает, что фрагмент не найден. Результаты этой таблицы относятся только к
+          исходному примеру.
+        </p>
+      </section>
+      <section class="prose">
+        <h2>Граница применимости</h2>
+        <p>
+          Похожий абзац может отвечать на другой вопрос. Например, срок подачи заявления ничего не
+          говорит о длительности отпуска. Поэтому открывается источник, а решение остаётся за
+          читателем.
+        </p>
+        <p>
+          Отдельно сохранил
+          <a href="../../examples/knowledge-ai.html">пример ответа YandexGPT</a> на вопрос по этой
+          инструкции и <a href="../../cases/knowledge.html">сценарий Telegram-помощника</a>.
+        </p>
+      </section>
+    </main>
+    <footer class="footer" id="contact">
+      <div class="wrap">
+        <div class="pair">
+          <div>
+            <h2 id="contact-heading">Обсудим задачу?</h2>
+            <p>
+              Напишите, где сейчас теряется время и что должно получиться в конце. Можно начать с
+              одного примера.
+            </p>
+          </div>
+          <a class="btn" href="https://t.me/CVmorion"
+            >Telegram · @CVmorion
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
+        </div>
+        <div class="pair under">
+          <a href="../../index.html#top">Василий Осипов ↑</a><span>Хабаровск · Удалённо</span
+          ><a href="https://github.com/XolldaVeres"
+            >GitHub
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="view.mjs"></script>
+  </body>
+</html>

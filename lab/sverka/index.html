@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сверка платежей · Василий Осипов</title>
+    <meta
+      name="description"
+      content="Кто оплатил заказ, где остался долг и какой перевод нужно проверить вручную? Две таблицы сверяются прямо в браузере."
+    />
+    <meta name="theme-color" content="#f8f9fc" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="../../assets/vasilii.webp" />
+    <link rel="stylesheet" href="../../folio.css" />
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">К содержанию</a>
+    <header class="wrap bar" id="header">
+      <a href="../../index.html#top" class="brand"
+        ><img src="../../images/port1.jpg" width="39" height="39" alt="" />Василий Осипов</a
+      >
+      <nav aria-label="Навигация">
+        <a href="../../index.html#works">Проекты</a><a href="../../index.html#about">Обо мне</a
+        ><a href="https://github.com/XolldaVeres"
+          >GitHub
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg></a
+        ><a href="#contact">Контакты</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap page">
+      <a class="back" href="../../index.html#card-sverka">← К проектам</a>
+      <h1>Сверка платежей</h1>
+      <p class="lead">
+        Кто оплатил заказ, где остался долг и какой перевод нужно проверить вручную? Две таблицы
+        сверяются прямо в браузере.
+      </p>
+      <div class="links">
+        <a
+          href="https://github.com/XolldaVeres/XolldaVeres.github.io/tree/main/lab/sverka"
+          class="textlink"
+          >Код и тесты на GitHub
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg
+        ></a>
+      </div>
+
+      <section class="panel">
+        <div class="pair">
+          <h2>Заказы и выписка</h2>
+          <button id="sample">Вернуть пример</button>
+        </div>
+        <p class="note">
+          Замените строки или выберите два CSV в UTF-8. Суммы указываются в рублях. Файлы остаются
+          на устройстве.
+        </p>
+        <div class="fields">
+          <div>
+            <label for="orders">Заказы · номер и сумма</label
+            ><textarea spellcheck="false" id="orders" rows="7">
+order_id;amount
+104;2700
+105;1400
+106;5200
+107;1890
+108;1300
+109;3000</textarea
+            ><input type="file" id="ordersFile" aria-label="CSV заказов" accept=".csv,.txt" />
+          </div>
+          <div>
+            <label for="payments">Платежи · операция, заказ и сумма</label
+            ><textarea spellcheck="false" id="payments" rows="7">
+payment_id;order_id;amount
+p1;104;2700
+p2;105;900
+p3;106;4000
+p4;106;1200
+p4;106;1200
+p5;108;1500
+p6;109;3000
+p6;109;3200
+p7;999;460</textarea
+            ><input type="file" id="paymentsFile" aria-label="CSV платежей" accept=".csv,.txt" />
+          </div>
+        </div>
+        <div class="inline">
+          <button class="primary" id="calculate">Сверить таблицы</button
+          ><button id="download" disabled>Скачать отчёт JSON ↓</button>
+        </div>
+        <p class="note" role="status" id="message"></p>
+      </section>
+      <section class="panel" id="result" hidden>
+        <div class="pair">
+          <h2>Результат сверки</h2>
+          <button id="filter" aria-pressed="false">Только расхождения</button>
+        </div>
+        <div class="kpis" id="stats"></div>
+        <div id="conflicts"></div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Заказ</th>
+                <th>Нужно</th>
+                <th>Учтено</th>
+                <th>Итог</th>
+                <th>Платежи</th>
+              </tr>
+            </thead>
+            <tbody id="lines"></tbody>
+          </table>
+        </div>
+        <p class="small">
+          В долг входят неоплаченные и частично оплаченные заказы. Переплаты по другим заказам его
+          не уменьшают. Строки со спорными операциями нужно проверить отдельно.
+        </p>
+      </section>
+      <section class="prose">
+        <h2>Как считается сумма</h2>
+        <p>
+          Значения переводятся в целые копейки. Номера хранятся как текст, поэтому 001 и 1 — разные
+          заказы. Две одинаковые операции с одним номером учитываются один раз. Если отличаются
+          сумма или заказ, все версии операции исключаются из расчёта до ручной проверки.
+        </p>
+        <p>
+          Пример рассчитан на входящие платежи в одной валюте. Возвраты, комиссии и строки с
+          неизвестными столбцами не обрабатываются. Максимум 5 000 строк в каждой таблице. В отчёте
+          суммы хранятся строками в копейках.
+        </p>
+      </section>
+    </main>
+    <footer class="footer" id="contact">
+      <div class="wrap">
+        <div class="pair">
+          <div>
+            <h2 id="contact-heading">Обсудим задачу?</h2>
+            <p>
+              Напишите, где сейчас теряется время и что должно получиться в конце. Можно начать с
+              одного примера.
+            </p>
+          </div>
+          <a class="btn" href="https://t.me/CVmorion"
+            >Telegram · @CVmorion
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
+        </div>
+        <div class="pair under">
+          <a href="../../index.html#top">Василий Осипов ↑</a><span>Хабаровск · Удалённо</span
+          ><a href="https://github.com/XolldaVeres"
+            >GitHub
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="view.mjs"></script>
+  </body>
+</html>

@@ -1,29 +1,216 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#100d19" name="theme-color"/>
-<meta content="Портфолио Василия Осипова. Telegram-боты для записи, заявок, диалогов и работы с инструкциями. Реальные экраны проектов и игра Fortress." name="description"/>
-<title>Бот для приёма заявок · Василий Осипов</title>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142320'/%3E%3Cpath d='M6 7h15v12h-9l-6 4zM24 12h2v14l-5-4h-6' fill='none' stroke='%23c5e6ad' stroke-width='1.7'/%3E%3C/svg%3E" rel="icon"/>
-
-
-<link href="../style.css" rel="stylesheet"/><link href="../dialog.css" rel="stylesheet"/><link href="../css/base.css" rel="stylesheet"/><link href="../css/layout.css" rel="stylesheet"/><link href="../css/components.css" rel="stylesheet"/><link href="../css/sections.css" rel="stylesheet"/><link href="../css/responsive.css" rel="stylesheet"/><link href="../classic.css" rel="stylesheet"/></head>
-<body class="classic classic-detail" id="top"><div class="site-bg"></div><div class="site-noise"></div><div class="orb orb--one"></div><div class="orb orb--two"></div><header class="header" id="header">
-<div class="container header__inner">
-<a class="brand" href="../index.html#top"><span aria-hidden="true" class="brand__mark">&lt;/&gt;</span>
-<span class="brand__text"><span class="brand__title">VASILII OSIPOV</span><span class="brand__sub">AI Automation Developer</span></span>
-</a>
-<nav aria-label="Основная навигация" class="nav">
-<a href="../index.html#works">Работы</a><a href="../index.html#contact">Контакты</a>
-</nav>
-<a class="header__cta" href="../index.html#contact">Связаться</a>
-</div>
-</header>
-<main class="case-page wrap"><a class="back" href="../index.html#card-leads">К работам</a><h1>Бот для приёма заявок</h1><p class="case-status">Четыре фрагмента одного обращения · Показ по договорённости</p><p>Сначала человек проверяет оба поля. После отправки видит номер заявки. У ответственного есть карточка и сохранённый список — к контакту можно вернуться позже.</p><p>В примере карточка и список открыты с правами владельца в одном чате. Совпадают номер 1 и время 20:28. Личные данные на кадрах скрыты.</p><div class="static-gallery"><figure><a href="../assets/intake-check.webp"><img alt="Сводка с полями имени и контакта, кнопками отправки, исправления и отмены." loading="lazy" src="../assets/intake-check.webp"/></a><figcaption><strong>Перед отправкой</strong><span>Клиент может исправить имя или контакт, отправить заявку либо отменить её.</span></figcaption></figure>
-<figure><a href="../assets/intake-saved.webp"><img alt="Ответ бота: заявка №1 сохранена, уведомление отправлено ответственному." loading="lazy" src="../assets/intake-saved.webp"/></a><figcaption><strong>Заявка №1 сохранена</strong><span>Бот сообщает клиенту номер заявки и статус отправки уведомления.</span></figcaption></figure>
-<figure><a href="../assets/intake-notice.webp"><img alt="Сообщение «Новая заявка №1» с полями имени, контакта и времени." loading="lazy" src="../assets/intake-notice.webp"/></a><figcaption><strong>Новая заявка у ответственного</strong><span>В карточке №1 есть имя, контакт и время обращения. Личные данные на снимке скрыты.</span></figcaption></figure>
-<figure><a href="../assets/intake-list.webp"><img alt="Список с одной сохранённой заявкой №1 и статусом уведомления." loading="lazy" src="../assets/intake-list.webp"/></a><figcaption><strong>Та же заявка в списке</strong><span>В списке обращений видна заявка №1 с тем же временем. К ней можно вернуться после разговора.</span></figcaption></figure>
-</div><div class="actions"><a class="btn outline" href="https://t.me/CVmorion">Попросить показать</a></div></main><script defer="" src="../classic-motion.js"></script></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SmartCloser · Василий Осипов</title>
+    <meta
+      name="description"
+      content="Человек оставил контакт. Бот сохранил его, но владелец не получил уведомление. Клиенту важно понять, нужно ли заполнять форму повторно."
+    />
+    <meta name="theme-color" content="#f8f9fc" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="../assets/vasilii.webp" />
+    <link rel="stylesheet" href="../folio.css" />
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">К содержанию</a>
+    <header class="wrap bar" id="header">
+      <a href="../index.html#top" class="brand"
+        ><img src="../images/port1.jpg" width="39" height="39" alt="" />Василий Осипов</a
+      >
+      <nav aria-label="Навигация">
+        <a href="../index.html#works">Проекты</a><a href="../index.html#about">Обо мне</a
+        ><a href="https://github.com/XolldaVeres"
+          >GitHub
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg></a
+        ><a href="#contact">Контакты</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap page">
+      <a class="back" href="../index.html#card-leads">← К работам</a>
+      <h1>SmartCloser</h1>
+      <p class="lead">
+        Человек оставил контакт. Бот сохранил его, но владелец не получил уведомление. Клиенту
+        важно понять, нужно ли заполнять форму повторно.
+      </p>
+      <div class="links">
+        <a
+          href="https://github.com/XolldaVeres/SmartCloserBot/tree/follow-up-queue"
+          class="textlink"
+          >SmartCloser на GitHub</a
+        ><a
+          href="https://github.com/XolldaVeres/SmartCloserBot/tree/follow-up-queue/tests"
+          class="textlink"
+          >37 тестов</a
+        >
+      </div>
+      <section class="panel" id="try" data-case="leads">
+        <h2>Что увидит клиент?</h2>
+        <p class="note">
+          Уведомление не ушло. Заявка №1 уже в базе. Восстановите доставку или возьмите заявку
+          напрямую из очереди.
+        </p>
+        <div class="inline" id="buttons"></div>
+        <div class="box" id="output" role="status"></div>
+        <p class="small">
+          Интерактивная схема. Состояние хранится в этой вкладке, данные вымышлены.
+        </p>
+      </section>
+      <article class="prose">
+        <h2>Сначала запись, потом уведомление</h2>
+        <p>
+          Заявка и задача на отправку сохраняются в одной транзакции SQLite. После восстановления
+          связи бот повторяет отправку с тем же номером. Открытые заявки отсортированы от старых к
+          новым.
+        </p>
+        <p>
+          Уведомление может прийти дважды, если Telegram принял его, а ответ потерялся. Номер
+          позволяет распознать повтор. В тесте с 24 одновременными попытками взять одну заявку
+          только одна изменила статус. Остальные не создали дубликатов.
+        </p>
+      </article>
+      <h2>Проверка на локальном стенде</h2>
+      <p class="muted">
+        Это экраны работающих обработчиков Python с имитацией Telegram. Нажмите на снимок, чтобы
+        увеличить.
+      </p>
+      <div class="gallery capture">
+        <figure>
+          <a href="../assets/leads-take.jpg"
+            ><img src="../assets/leads-take.jpg" loading="lazy" alt="Владелец взял заявку №1"
+          /></a>
+          <figcaption>
+            <strong>Владелец взял заявку №1</strong>В очереди виден номер. Команда /take 1
+            переводит заявку в работу.
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="../assets/leads-status.jpg"
+            ><img src="../assets/leads-status.jpg" loading="lazy" alt="Что видит клиент"
+          /></a>
+          <figcaption>
+            <strong>Что видит клиент</strong>У заявки №1 появился статус «в работе». Доставка
+            уведомления показана отдельно.
+          </figcaption>
+        </figure>
+      </div>
+      <details class="panel">
+        <summary>Как выглядела первая версия формы</summary>
+        <div class="gallery">
+          <figure>
+            <a href="../assets/intake-check.webp"
+              ><img
+                alt="Сводка с полями имени и контакта, кнопками отправки, исправления и отмены."
+                loading="lazy"
+                src="../assets/intake-check.webp"
+            /></a>
+            <figcaption>
+              <strong>Перед отправкой</strong
+              ><span
+                >Клиент может исправить имя или контакт, отправить заявку либо отменить её.</span
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <a href="../assets/intake-saved.webp"
+              ><img
+                alt="Ответ бота: заявка №1 сохранена, уведомление отправлено ответственному."
+                loading="lazy"
+                src="../assets/intake-saved.webp"
+            /></a>
+            <figcaption>
+              <strong>Заявка №1 сохранена</strong
+              ><span>Бот сообщает клиенту номер заявки и статус отправки уведомления.</span>
+            </figcaption>
+          </figure>
+          <figure>
+            <a href="../assets/intake-notice.webp"
+              ><img
+                alt="Сообщение «Новая заявка №1» с полями имени, контакта и времени."
+                loading="lazy"
+                src="../assets/intake-notice.webp"
+            /></a>
+            <figcaption>
+              <strong>Новая заявка у ответственного</strong
+              ><span
+                >В карточке №1 есть имя, контакт и время обращения. Личные данные на снимке
+                скрыты.</span
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <a href="../assets/intake-list.webp"
+              ><img
+                alt="Список с одной сохранённой заявкой №1 и статусом уведомления."
+                loading="lazy"
+                src="../assets/intake-list.webp"
+            /></a>
+            <figcaption>
+              <strong>Та же заявка в списке</strong
+              ><span
+                >В списке обращений видна заявка №1 с тем же временем. К ней можно вернуться после
+                разговора.</span
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </details>
+      <div class="links" style="margin-top: 32px">
+        <a class="btn primary" href="https://t.me/CVmorion"
+          >Обсудить похожую задачу
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg></a
+        ><a href="../index.html#works" class="textlink">К другим проектам</a>
+      </div>
+    </main>
+    <footer class="footer" id="contact">
+      <div class="wrap">
+        <div class="pair">
+          <div>
+            <h2 id="contact-heading">Обсудим задачу?</h2>
+            <p>
+              Напишите, где сейчас теряется время и что должно получиться в конце. Можно начать с
+              одного примера.
+            </p>
+          </div>
+          <a class="btn" href="https://t.me/CVmorion"
+            >Telegram · @CVmorion
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
+        </div>
+        <div class="pair under">
+          <a href="../index.html#top">Василий Осипов ↑</a><span>Хабаровск · Удалённо</span
+          ><a href="https://github.com/XolldaVeres"
+            >GitHub
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <script defer src="../folio.js"></script>
+  </body>
+</html>

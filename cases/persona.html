@@ -1,27 +1,135 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#100d19" name="theme-color"/>
-<meta content="Портфолио Василия Осипова. Telegram-боты для записи, заявок, диалогов и работы с инструкциями. Реальные экраны проектов и игра Fortress." name="description"/>
-<title>Диалог с персонажем · Василий Осипов</title>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142320'/%3E%3Cpath d='M6 7h15v12h-9l-6 4zM24 12h2v14l-5-4h-6' fill='none' stroke='%23c5e6ad' stroke-width='1.7'/%3E%3C/svg%3E" rel="icon"/>
-
-
-<link href="../style.css" rel="stylesheet"/><link href="../dialog.css" rel="stylesheet"/><link href="../css/base.css" rel="stylesheet"/><link href="../css/layout.css" rel="stylesheet"/><link href="../css/components.css" rel="stylesheet"/><link href="../css/sections.css" rel="stylesheet"/><link href="../css/responsive.css" rel="stylesheet"/><link href="../classic.css" rel="stylesheet"/></head>
-<body class="classic classic-detail" id="top"><div class="site-bg"></div><div class="site-noise"></div><div class="orb orb--one"></div><div class="orb orb--two"></div><header class="header" id="header">
-<div class="container header__inner">
-<a class="brand" href="../index.html#top"><span aria-hidden="true" class="brand__mark">&lt;/&gt;</span>
-<span class="brand__text"><span class="brand__title">VASILII OSIPOV</span><span class="brand__sub">AI Automation Developer</span></span>
-</a>
-<nav aria-label="Основная навигация" class="nav">
-<a href="../index.html#works">Работы</a><a href="../index.html#contact">Контакты</a>
-</nav>
-<a class="header__cta" href="../index.html#contact">Связаться</a>
-</div>
-</header>
-<main class="case-page wrap"><a class="back" href="../index.html#card-persona">К работам</a><h1>Диалог с персонажем</h1><p class="case-status">Переписка · архив Luna Stay · Показ по договорённости · Актуальная доступность — в карточке Telegram-портфолио</p><p>В переписке собеседник спрашивает, как героиня научилась держаться собранно. Следующий его вопрос продолжает ту же тему. Оба сообщения и ответы можно прочитать в галерее.</p><p>AfterDark и Persona используют общую основу. Сохранение памяти после перезапуска проверялось отдельно. Для показа можно выбрать персонажа и сцену.</p><p>Адрес бота этого проекта — @AfterDarkStayBot. Доступность живого показа нужно уточнить у Василия.</p><div class="static-gallery"><figure><a href="../assets/persona-dialog.webp"><img alt="Вопрос героине" loading="lazy" src="../assets/persona-dialog.webp"/></a><figcaption><strong>Вопрос героине</strong><span>Собеседник спрашивает, всегда ли героиня была собранной. Она рассказывает о сложных решениях.</span></figcaption></figure>
-<figure><a href="../assets/persona-followup.webp"><img alt="Продолжение разговора" loading="lazy" src="../assets/persona-followup.webp"/></a><figcaption><strong>Продолжение разговора</strong><span>Собеседник уточняет, какие решения давались тяжелее. Героиня продолжает начатую тему.</span></figcaption></figure>
-</div><section aria-labelledby="ai-example-heading"><h2 id="ai-example-heading">Пример ответа ИИ</h2><p>Автоматическая проверка: вопрос задан программно, ответ получен от YandexGPT Pro 5.1 через настоящий API. Это текстовый протокол, не снимок Telegram.</p><div class="actions"><a class="btn outline" href="../examples/persona-ai.html">Прочитать вопрос и ответ</a></div></section><div class="actions"><a class="btn outline" href="https://t.me/AfterDarkStayBot">Адрес проекта · @AfterDarkStayBot</a><a class="btn outline" href="https://t.me/CVmorion">Попросить показать</a></div></main><script defer="" src="../classic-motion.js"></script></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Диалог с персонажем · Василий Осипов</title>
+    <meta
+      name="description"
+      content="Второй вопрос может состоять из двух слов. Чтобы ответ выглядел естественно, боту нужно помнить тему разговора."
+    />
+    <meta name="theme-color" content="#f8f9fc" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="../assets/vasilii.webp" />
+    <link rel="stylesheet" href="../folio.css" />
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">К содержанию</a>
+    <header class="wrap bar" id="header">
+      <a href="../index.html#top" class="brand"
+        ><img src="../images/port1.jpg" width="39" height="39" alt="" />Василий Осипов</a
+      >
+      <nav aria-label="Навигация">
+        <a href="../index.html#works">Проекты</a><a href="../index.html#about">Обо мне</a
+        ><a href="https://github.com/XolldaVeres"
+          >GitHub
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg></a
+        ><a href="#contact">Контакты</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap page">
+      <a class="back" href="../index.html#card-persona">← К работам</a>
+      <h1>Диалог с персонажем</h1>
+      <p class="lead">
+        Второй вопрос может состоять из двух слов. Чтобы ответ выглядел естественно, боту нужно
+        помнить тему разговора.
+      </p>
+      <div class="links">
+        <a href="../examples/persona-ai.html" class="textlink">Пример ответа YandexGPT</a>
+      </div>
+      <article class="prose">
+        <h2>Кому принадлежит история</h2>
+        <p>
+          В архивном примере собеседник спрашивает, как героиня научилась сохранять спокойствие.
+          Следом он уточняет обстоятельства. Важно, чтобы следующий ответ продолжал этот разговор.
+        </p>
+        <p>
+          В новой версии ошибку генерации или доставки не засчитывают как использованное сообщение.
+          Удаление истории очищает контекст, но не восстанавливает использованный лимит. Проверки
+          выполнены локально с подменой ответа модели.
+        </p>
+      </article>
+      <h2>Архивная галерея</h2>
+      <div class="gallery">
+        <figure>
+          <a href="../assets/persona-dialog.webp"
+            ><img alt="Вопрос героине" loading="lazy" src="../assets/persona-dialog.webp"
+          /></a>
+          <figcaption>
+            <strong>Вопрос героине</strong
+            ><span
+              >Собеседник спрашивает, всегда ли героиня была собранной. Она рассказывает о сложных
+              решениях.</span
+            >
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="../assets/persona-followup.webp"
+            ><img alt="Продолжение разговора" loading="lazy" src="../assets/persona-followup.webp"
+          /></a>
+          <figcaption>
+            <strong>Продолжение разговора</strong
+            ><span
+              >Собеседник уточняет, какие решения давались тяжелее. Героиня продолжает начатую
+              тему.</span
+            >
+          </figcaption>
+        </figure>
+      </div>
+      <div class="links" style="margin-top: 32px">
+        <a class="btn primary" href="https://t.me/CVmorion"
+          >Обсудить похожую задачу
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg></a
+        ><a href="../index.html#works" class="textlink">К другим проектам</a>
+      </div>
+    </main>
+    <footer class="footer" id="contact">
+      <div class="wrap">
+        <div class="pair">
+          <div>
+            <h2 id="contact-heading">Обсудим задачу?</h2>
+            <p>
+              Напишите, где сейчас теряется время и что должно получиться в конце. Можно начать с
+              одного примера.
+            </p>
+          </div>
+          <a class="btn" href="https://t.me/CVmorion"
+            >Telegram · @CVmorion
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
+        </div>
+        <div class="pair under">
+          <a href="../index.html#top">Василий Осипов ↑</a><span>Хабаровск · Удалённо</span
+          ><a href="https://github.com/XolldaVeres"
+            >GitHub
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,731 +1,475 @@
 <!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#06070b" name="theme-color"/>
-<meta content="Василий Осипов, Python-разработчик. Интеграции с Telegram и YandexGPT, запись клиентов и обработка заявок. Экраны проектов, исходный код и проверка API." name="description"/>
-<title>Василий Осипов — Python, интеграции и автоматизация</title>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142320'/%3E%3Cpath d='M6 7h15v12h-9l-6 4zM24 12h2v14l-5-4h-6' fill='none' stroke='%23c5e6ad' stroke-width='1.7'/%3E%3C/svg%3E" rel="icon"/>
-
-
-<script defer="" src="ui.js"></script>
-<script defer="" src="filter.js"></script>
-
-<link href="style.css" rel="stylesheet"/><link href="dialog.css" rel="stylesheet"/><link href="css/base.css" rel="stylesheet"/><link href="css/layout.css" rel="stylesheet"/><link href="css/components.css" rel="stylesheet"/><link href="css/sections.css" rel="stylesheet"/><link href="css/responsive.css" rel="stylesheet"/><link href="classic.css" rel="stylesheet"/><script defer="" src="classic-motion.js"></script>
-<style>
-  .classic .hero__left { min-width: 0; }
-  .classic .hero__title { text-wrap: balance; }
-  .classic .hero__desc { color: #d7dce7; text-wrap: pretty; }
-  .classic .hero__actions { gap: .75rem; }
-  .classic .hero__actions .btn { padding-inline: 1.15rem; }
-  .proof-links { max-width: 39rem; border-top: 1px solid var(--line); }
-  .proof-links a {
-    display: grid;
-    grid-template-columns: 9.5rem 1fr auto;
-    gap: .65rem;
-    align-items: center;
-    font-size: .925rem;
-    line-height: 1.4;
-    padding: .93rem 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .proof-links a:hover strong, .proof-links a:focus-visible strong {
-    color: #a7f3d0;
-    text-decoration: underline;
-    text-underline-offset: .22em;
-  }
-  .proof-links span { color: #bdc5d6; }
-  .proof-links .arrow { display: flex; align-items: center; color: #a7f3d0; }
-  @media (min-width: 821px) {
-    .classic .hero__inner { grid-template-columns: minmax(0, 1fr) min(33%, 370px); }
-  }
-  @media (max-width: 820px) {
-    .classic .hero { padding-block: 1.6rem; }
-    .classic .hero__inner { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-    .classic .hero__desc { max-width: 39rem; margin-bottom: 1rem; }
-    .classic .hero__actions { margin-bottom: 1rem; }
-  }
-  @media (max-width: 560px) {
-    .classic .hero__actions { gap: .45rem; }
-    .classic .hero__desc { font-size: 1rem !important; line-height: 1.5; }
-    .classic .nav a { display: inline-flex; align-items: center; min-height: 44px; }
-    .classic .hero__actions .btn { min-height: 46px; padding-inline: .8rem; font-size: .84rem; }
-    .proof-links a { grid-template-columns: 1fr auto; gap: .1rem .5rem; padding: .72rem 0; }
-    .proof-links span { font-size: .86rem; }
-    .proof-links .arrow { grid-column: 2; grid-row: 1 / span 2; }
-  }
-</style>
-</head>
-<body id="top" class="classic">
-<a class="skip" href="#main">К содержанию</a>
-<div class="site-bg"></div><div class="site-noise"></div><div class="orb orb--one"></div><div class="orb orb--two"></div>
-
-<header class="header" id="header">
-  <div class="container header__inner">
-    <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true">&lt;/&gt;</span>
-      <span class="brand__text"><span class="brand__title">Василий Осипов</span><span class="brand__sub">Python-разработчик</span></span>
-    </a>
-    <nav class="nav" aria-label="Основная навигация">
-      <a href="#works">Работы</a><a href="#contact">Контакты</a>
-    </nav>
-    <a class="header__cta" href="https://github.com/XolldaVeres">GitHub ↗</a>
-  </div>
-</header>
-
-<main id="main">
-
-<section class="hero" aria-labelledby="hero-heading">
-  <div class="container hero__inner">
-    <div class="hero__left">
-      <div class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Открыт к удалённой работе</div>
-      <h1 class="hero__title" id="hero-heading">Интеграции <span>на Python</span></h1>
-      <p class="hero__desc">Связываю Telegram, базы данных и внешние API. В боте для массажиста проверил весь путь записи. Клиент подтвердил сеанс на 11:00, и это же время появилось в расписании специалиста.</p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="cases/booking.html">4 экрана записи</a>
-        <a class="btn btn--ghost" href="https://t.me/CVmorion">Telegram ↗</a>
-      </div>
-      <nav class="proof-links" aria-label="Примеры кода и проверка API">
-        <a href="https://github.com/XolldaVeres/SmartCloserBot/tree/fix-lead-confirmation/checks">
-          <strong>aiogram · SQLite</strong><span>Сбой записи · 14 проверок</span><span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M6 4h10v10"/></svg></span>
-        </a>
-        <a href="https://github.com/XolldaVeres/XolldaVeres.github.io/tree/main/examples/price-import">
-          <strong>Python · CSV</strong><span>Сверка прайса · пример с тестами</span><span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M6 4h10v10"/></svg></span>
-        </a>
-        <a href="examples/knowledge-ai.html">
-          <strong>YandexGPT API</strong><span>Ответ по инструкции · протокол</span><span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
-        </a>
-        <a href="https://github.com/XolldaVeres/Pulse/blob/07ffdfe3d7554a632f7a91f61e115baadae39a96/src/js/script.js#L56-L62">
-          <strong>JavaScript · jQuery</strong><span>Подстановка товара · GitHub</span><span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M6 4h10v10"/></svg></span>
-        </a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Python, интеграции и прикладной ИИ · Василий Осипов</title>
+    <meta
+      name="description"
+      content="Василий Осипов. Запись клиентов, заявки в CRM, сверка платежей и проверка действий ИИ. Работающие примеры и код."
+    />
+    <meta name="theme-color" content="#f8f9fc" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="assets/vasilii.webp" />
+    <link rel="stylesheet" href="folio.css" />
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">К содержанию</a>
+    <header class="wrap bar" id="header">
+      <a href="#top" class="brand"
+        ><img src="images/port1.jpg" width="39" height="39" alt="" />Василий Осипов</a
+      >
+      <nav aria-label="Навигация">
+        <a href="#works">Проекты</a><a href="#about">Обо мне</a
+        ><a href="https://github.com/XolldaVeres"
+          >GitHub
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg></a
+        ><a href="#contact">Контакты</a>
       </nav>
-    </div>
-    <div class="hero__right" id="about" data-depth>
-      <div class="profile-card">
-        <div class="profile-card__glow" aria-hidden="true"></div>
-        <div class="profile-card__image-wrap">
-          <img class="profile-card__image" src="images/port1.jpg" alt="Василий Осипов" fetchpriority="high" width="640" height="640">
-        </div>
-        <div class="profile-card__body">
-          <div class="profile-card__top">
-            <h2>Василий Осипов</h2>
-            <p class="profile-card__role">Python · Telegram Bot API · SQLite</p>
+    </header>
+    <main id="main" class="wrap">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div>
+          <div class="eyebrow">Python-разработчик · Хабаровск</div>
+          <h1 id="hero-heading">Автоматизация <span>и прикладной ИИ</span></h1>
+          <p class="intro">
+            Связываю Telegram, базы данных и CRM. Проверяю, что заявки доходят до менеджера, запись
+            не дублируется, а ИИ сообщает о результате только после проверки.
+          </p>
+          <div class="links">
+            <a href="#works" class="btn primary">Смотреть проекты ↓</a
+            ><a class="textlink" href="https://t.me/CVmorion"
+              >Telegram
+              <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+                <path
+                  d="M3 13 13 3M4 3h9v9"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                /></svg
+            ></a>
           </div>
-          <div class="profile-card__contacts"><a href="https://t.me/CVmorion">@CVmorion</a></div>
+        </div>
+        <div>
+          <section class="signal" id="simulation" aria-label="Проверка повтора заявки">
+            <div class="pair micro"><span>ЗАЯВКА №42</span><span>01 / 02</span></div>
+            <div aria-live="polite">
+              <h3>CRM приняла заявку. Связь оборвалась.</h3>
+              <div class="diagram">
+                <div class="node">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6" /></svg
+                  ><strong>Анкета</strong><small>Нет ответа</small>
+                </div>
+                <div class="wire"><i aria-hidden="true">×</i></div>
+                <div class="node">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <ellipse cx="12" cy="5" rx="8" ry="3" />
+                    <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" /></svg
+                  ><strong>CRM</strong><small>1 карточка</small>
+                </div>
+              </div>
+              <p class="copy">
+                Бот не получил номер заявки. Что будет, если отправить её ещё раз?
+              </p>
+            </div>
+            <div class="pair" style="margin-top: 19px">
+              <button type="button" id="resend">Повторить отправку ↻</button
+              ><a href="cases/crm.html">Как это устроено →</a>
+            </div>
+            <noscript><p>После повтора CRM вернёт №42. Вторая карточка не появится.</p></noscript>
+          </section>
+          <p class="note">Интерактивная схема по локальному тесту. Данные учебные.</p>
+        </div>
+      </section>
+      <section class="section" id="works">
+        <div class="pair">
+          <h2 id="works-heading">Попробуйте сами</h2>
+          <span class="muted">В браузере, без регистрации</span>
+        </div>
+        <div class="grid">
+          <a href="lab/returnbench/" class="project" id="card-returnbench"
+            ><div class="art">
+              <svg aria-hidden="true" viewBox="0 0 360 185" fill="currentColor">
+                <rect x="50" y="23" width="259" height="142" fill="white" rx="14" />
+                <text x="70" y="49" font-size="12" font-weight="600">Ошибочные выплаты</text>
+                <text x="70" y="76" font-size="12">Без проверки</text>
+                <text x="288" text-anchor="end" y="76" font-size="13" font-weight="650">
+                  15 / 24
+                </text>
+                <rect x="70.0" y="85" width="7" height="11" rx="2" fill="#d55432" />
+                <rect x="79.2" y="85" width="7" height="11" rx="2" fill="#d55432" />
+                <rect x="88.3" y="85" width="7" height="11" rx="2" fill="#d55432" />
+                <rect x="97.5" y="85" width="7" height="11" rx="2" fill="#d55432" />
+                <rect x="106.6" y="85" width="7" height="11" rx="2" fill="#d55432" />
+                <rect x="115.8" y="85" width="7" height="11" rx="2" fill="#d55432" />
+                <rect x="125.0" y="85" width="7" height="11" rx="2" fill="#d55432" />
+                <rect x="134.1" y="85" width="7" height="11" rx="2" fill="#d55432" />
+                <rect x="143.3" y="85" width="7" height="11" rx="2" fill="#d55432" />
+                <rect x="152.4" y="85" width="7" height="11" rx="2" fill="#d55432" />
+                <rect x="161.6" y="85" width="7" height="11" rx="2" fill="#d55432" />
+                <rect x="170.8" y="85" width="7" height="11" rx="2" fill="#d55432" />
+                <rect x="179.9" y="85" width="7" height="11" rx="2" fill="#d55432" />
+                <rect x="189.1" y="85" width="7" height="11" rx="2" fill="#d55432" />
+                <rect x="198.2" y="85" width="7" height="11" rx="2" fill="#d55432" />
+                <rect x="207.4" y="85" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="216.6" y="85" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="225.7" y="85" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="234.9" y="85" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="244.0" y="85" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="253.2" y="85" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="262.4" y="85" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="271.5" y="85" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="280.7" y="85" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <text x="70" y="124" font-size="12">С проверкой</text>
+                <text x="288" text-anchor="end" y="124" font-size="13" font-weight="650">
+                  0 / 24
+                </text>
+                <rect x="70.0" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="79.2" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="88.3" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="97.5" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="106.6" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="115.8" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="125.0" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="134.1" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="143.3" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="152.4" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="161.6" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="170.8" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="179.9" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="189.1" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="198.2" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="207.4" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="216.6" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="225.7" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="234.9" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="244.0" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="253.2" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="262.4" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="271.5" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+                <rect x="280.7" y="133" width="7" height="11" rx="2" fill="#e1e9fa" />
+              </svg>
+            </div>
+            <div class="info">
+              <h3>ReturnBench</h3>
+              <p>
+                Что ответит ИИ, если деньги уже вернули, а подтверждение потерялось? Выберите
+                действие и сравните три способа обработки возврата.
+              </p>
+              <b>Разобрать возврат →</b>
+            </div></a
+          ><a href="lab/sverka/" class="project" id="card-sverka"
+            ><div class="art green">
+              <svg aria-hidden="true" viewBox="0 0 360 185" fill="currentColor">
+                <g transform="rotate(-7 174 89)">
+                  <rect x="53" y="20" width="227" height="137" rx="12" fill="#9ad7be" />
+                </g>
+                <rect x="67" y="29" width="236" height="132" rx="12" fill="white" />
+                <text x="86" y="60" font-size="13">Заказ №104</text>
+                <text x="240" text-anchor="end" y="60" font-size="14" font-weight="600">
+                  2 700 ₽
+                </text>
+                <circle cx="274" cy="55" r="11" fill="#d2f3e4" />
+                <text x="274" y="60" text-anchor="middle" font-weight="650" font-size="14">✓</text>
+                <path d="M86 74h198" stroke="#d7e5df" />
+                <text x="86" y="99" font-size="13">Заказ №105</text>
+                <text x="240" text-anchor="end" y="99" font-size="14" font-weight="600">
+                  1 400 ₽
+                </text>
+                <circle cx="274" cy="94" r="11" fill="#ffe1b3" />
+                <text x="274" y="99" text-anchor="middle" font-weight="650" font-size="14">!</text>
+                <path d="M86 113h198" stroke="#d7e5df" />
+                <text x="86" y="138" font-size="13">Заказ №106</text>
+                <text x="240" text-anchor="end" y="138" font-size="14" font-weight="600">
+                  5 200 ₽
+                </text>
+                <circle cx="274" cy="133" r="11" fill="#d2f3e4" />
+                <text x="274" y="138" text-anchor="middle" font-weight="650" font-size="14">
+                  ✓
+                </text>
+              </svg>
+            </div>
+            <div class="info">
+              <h3>Сверка платежей</h3>
+              <p>
+                Клиент заплатил двумя частями. Банк дважды прислал одну операцию. Загрузите две
+                таблицы и проверьте, остался ли долг.
+              </p>
+              <b>Сверить заказы →</b>
+            </div></a
+          ><a href="lab/punkt/" class="project" id="card-punkt"
+            ><div class="art sand">
+              <svg aria-hidden="true" viewBox="0 0 360 185" fill="currentColor">
+                <rect x="66" y="22" width="231" height="143" rx="12" fill="#fffdf7" />
+                <text font-size="15" font-weight="630" x="85" y="50">§ 2. Командировка</text>
+                <path
+                  d="M86 66h164M86 79h187M86 132h150M86 145h98"
+                  stroke="#e6d9cd"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+                <rect x="80" y="91" width="190" height="27" fill="#ffda91" rx="3" />
+                <text x="87" y="109" font-size="13">в течение трёх рабочих дней</text>
+                <circle
+                  cx="260"
+                  cy="104"
+                  r="29"
+                  fill="#ffa83d"
+                  fill-opacity=".08"
+                  stroke="currentColor"
+                  stroke-width="5"
+                />
+                <path
+                  d="M282 124l30 28"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="10"
+                />
+              </svg>
+            </div>
+            <div class="info">
+              <h3>Пункт</h3>
+              <p>
+                Когда нужно сдать чеки после поездки? Задайте вопрос инструкции и перейдите к
+                точному абзацу. Можно вставить свой текст.
+              </p>
+              <b>Найти ответ →</b>
+            </div></a
+          >
+        </div>
+      </section>
+      <section class="section" id="catalog">
+        <h2>От запроса до результата</h2>
+        <div class="feature">
+          <article class="panel" id="card-booking">
+            <div class="number">01 / Запись клиентов</div>
+            <h3>Кто получит последний час у мастера?</h3>
+            <p>
+              В заказе для массажиста я прошёл запись как клиент и сверил время у мастера. Позже
+              проверил на отдельном стенде, что будет, если два человека выберут один час.
+            </p>
+            <div class="links">
+              <a class="textlink" href="cases/booking.html">Занять время →</a>
+            </div>
+          </article>
+          <article class="panel" id="card-leads">
+            <div class="number">02 / SmartCloser</div>
+            <h3>Клиент оставил телефон. Кто перезвонит?</h3>
+            <p>
+              Владелец видит очередь и берёт заявку в работу. Клиент проверяет статус сам. Даже при
+              сбое отправки сохраняются номер и контакт.
+            </p>
+            <div class="links">
+              <a class="textlink" href="cases/leads.html">Пройти путь заявки →</a
+              ><a
+                class="textlink"
+                href="https://github.com/XolldaVeres/SmartCloserBot/tree/follow-up-queue"
+                >Код
+                <svg
+                  aria-hidden="true"
+                  class="external"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M3 13 13 3M4 3h9v9"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  /></svg
+              ></a>
+            </div>
+          </article>
+        </div>
+        <div class="facts">
+          <a class="fact" id="card-crm" href="cases/crm.html"
+            ><strong>Заявки в CRM</strong
+            ><small>При обрыве связи бот повторяет отправку, а менеджеры делят очередь.</small
+            ><span aria-hidden="true">→</span></a
+          ><a class="fact" id="card-qualifier" href="cases/qualifier.html"
+            ><strong>Отбор заявок</strong
+            ><small>Срочность, услуга и бюджет определяют порядок обработки.</small
+            ><span aria-hidden="true">→</span></a
+          ><a class="fact" id="card-knowledge" href="cases/knowledge.html"
+            ><strong>Помощник по инструкциям</strong
+            ><small>От вопроса сотрудника до выдержки из документа в Telegram.</small
+            ><span aria-hidden="true">→</span></a
+          ><a class="fact" id="card-tarot" href="cases/tarot.html"
+            ><strong>Запись на консультацию</strong
+            ><small
+              >Второй проект в том же заказе. Контекст расклада сохраняется для уточнений.</small
+            ><span aria-hidden="true">→</span></a
+          ><a class="fact" id="card-fortress" href="cases/fortress.html"
+            ><strong>Fortress</strong
+            ><small>Браузерная игра. Управление героем, бойцы и оборона крепости.</small
+            ><span aria-hidden="true">→</span></a
+          >
+        </div>
+      </section>
+      <details class="section" id="archive-projects">
+        <summary>Ещё шесть работ и ранних версий</summary>
+        <div class="facts">
+          <a class="fact" id="card-hair" href="cases/hair.html"
+            ><strong>Расписание салона</strong
+            ><small>Полуторачасовая услуга занимает ровно 90 минут в календаре.</small
+            ><span aria-hidden="true">→</span></a
+          ><a class="fact" id="card-sofa" href="cases/sofa.html"
+            ><strong>Выезд на замер</strong
+            ><small>Тип дивана, размеры и бюджет известны до поездки замерщика.</small
+            ><span aria-hidden="true">→</span></a
+          ><a class="fact" id="card-clientflow" href="cases/clientflow.html"
+            ><strong>Обратный звонок</strong
+            ><small>Проверка телефона и запись в таблицу с обработкой сбоев.</small
+            ><span aria-hidden="true">→</span></a
+          ><a class="fact" id="card-portfolio" href="cases/portfolio.html"
+            ><strong>Портфолио в Telegram</strong
+            ><small>Как привести посетителя от примера работы к заявке.</small
+            ><span aria-hidden="true">→</span></a
+          ><a class="fact" id="card-persona" href="cases/persona.html"
+            ><strong>Диалог с персонажем</strong
+            ><small>Как меняется ответ, когда пользователь задаёт уточняющий вопрос.</small
+            ><span aria-hidden="true">→</span></a
+          ><a class="fact" id="card-lifesense" href="cases/lifesense.html"
+            ><strong>Короткий ответ ИИ</strong
+            ><small>Что происходит, если модель недоступна или вернула пустой ответ.</small
+            ><span aria-hidden="true">→</span></a
+          >
+        </div>
+      </details>
+      <section class="section" id="about">
+        <h2>Обо мне</h2>
+        <div class="feature">
+          <div>
+            <p>
+              Я Василий Осипов, работаю удалённо из Хабаровска. В одном из первых оплаченных
+              заказов сделал двух ботов для записи и консультаций. Теперь мне особенно интересны
+              задачи, где программа должна довести действие до конца даже при сбое.
+            </p>
+            <p style="margin-top: 16px">
+              Работаю с Python, aiogram, SQLite, HTTP API и JavaScript. Для разработки использую
+              ИИ. Новые инструменты, доработки и автоматические проверки в этой версии подготовлены
+              с помощью Codex.
+            </p>
+          </div>
+          <div>
+            <h3>Код и проверки</h3>
+            <div class="facts">
+              <a
+                class="fact"
+                href="https://github.com/XolldaVeres/SmartCloserBot/tree/follow-up-queue/tests"
+                ><strong>SQLite</strong><small>Что проверяют 37 тестов SmartCloser</small
+                ><span
+                  ><svg
+                    aria-hidden="true"
+                    class="external"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      d="M3 13 13 3M4 3h9v9"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                    /></svg></span
+              ></a>
+              <a class="fact" href="examples/knowledge-ai.html"
+                ><strong>YandexGPT</strong><small>Сохранённый ответ и исходная инструкция</small
+                ><span>→</span></a
+              >
+              <a
+                class="fact"
+                href="https://github.com/XolldaVeres/XolldaVeres.github.io/tree/main/examples/price-import"
+                ><strong>Python</strong><small>Сверка прайса с каталогом</small
+                ><span
+                  ><svg
+                    aria-hidden="true"
+                    class="external"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      d="M3 13 13 3M4 3h9v9"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                    /></svg></span
+              ></a>
+              <a
+                class="fact"
+                href="https://github.com/XolldaVeres/Pulse/blob/07ffdfe3d7554a632f7a91f61e115baadae39a96/src/js/script.js#L56-L62"
+                ><strong>JavaScript</strong><small>Как товар попадает в форму заказа</small
+                ><span
+                  ><svg
+                    aria-hidden="true"
+                    class="external"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      d="M3 13 13 3M4 3h9v9"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                    /></svg></span
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer" id="contact">
+      <div class="wrap">
+        <div class="pair">
+          <div>
+            <h2 id="contact-heading">Обсудим задачу?</h2>
+            <p>
+              Напишите, где сейчас теряется время и что должно получиться в конце. Можно начать с
+              одного примера.
+            </p>
+          </div>
+          <a class="btn" href="https://t.me/CVmorion"
+            >Telegram · @CVmorion
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
+        </div>
+        <div class="pair under">
+          <a href="#top">Василий Осипов ↑</a><span>Хабаровск · Удалённо</span
+          ><a href="https://github.com/XolldaVeres"
+            >GitHub
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section aria-labelledby="works-heading" class="works section section--dark" id="works"><div class="container">
-<div class="works-head"><h2 id="works-heading">Избранные работы</h2>
-<div aria-label="Фильтр каталога" class="filters" hidden="" role="group"><button aria-pressed="true" data-filter="all" type="button">Все</button><button aria-pressed="false" data-filter="business" type="button">Для бизнеса</button><button aria-pressed="false" data-filter="dialogs" type="button">Диалоги</button><button aria-pressed="false" data-filter="game" type="button">Игра</button></div></div>
-<div class="feature-pair"><article class="project-card feature card-booking picture-art" data-category="business" data-depth="" id="card-booking">
-<a aria-label="Запись к специалисту. Посмотреть запись" class="card-link case-card" data-project="booking" href="cases/booking.html">
-<div class="art-wrap"><div class="card-art"><img alt="" decoding="async" loading="lazy" src="assets/thumb-booking.webp"/><span class="booking-proof"><small>Пример записи</small><br/><strong>16 февраля<br/>11:00–13:00</strong></span></div></div>
-<div class="card-copy"><span class="project-kind">Бот для массажиста</span><h3>Запись к специалисту</h3>
-<p>Клиент находит свободное время для массажа. У специалиста выбранный час появляется в списке записей.</p><span class="card-action">Посмотреть запись</span>
-</div>
-</a>
-</article><article class="project-card card-leads picture-screen feature" data-category="business" data-depth="" id="card-leads">
-<a aria-label="Бот для приёма заявок. Проследить заявку" class="card-link case-card" data-project="leads" href="cases/leads.html">
-<div class="art-wrap"><div class="card-art"><img alt="Сводка заявки перед отправкой" decoding="async" loading="lazy" src="assets/intake-check.webp"/></div></div>
-<div class="card-copy"><span class="project-kind">Форма с подтверждением</span><h3>Бот для приёма заявок</h3>
-<p>Имя и контакт можно исправить перед отправкой. Показываю одну заявку вплоть до списка у владельца.</p><span class="card-action">Проследить заявку</span>
-</div>
-</a>
-</article></div>
-<div class="collection" id="catalog"><article class="project-card compact card-knowledge picture-art" data-category="business" data-depth="" id="card-knowledge">
-<a aria-label="Ответы по рабочим инструкциям. Попробовать пример" class="card-link case-card" href="cases/knowledge.html">
-<div class="art-wrap"><div class="card-art"><img alt="" decoding="async" loading="lazy" src="assets/thumb-knowledge-preview.webp"/></div></div>
-<div class="card-copy"><span class="project-kind">Помощник в Telegram</span><h3>Ответы по рабочим инструкциям</h3>
-<p>Сотрудник задаёт вопрос в Telegram и видит, из какого пункта взялся ответ.</p><span class="card-action">Попробовать пример</span>
-</div>
-</a>
-</article><article class="project-card compact card-portfolio picture-art" data-category="business" data-depth="" id="card-portfolio">
-<a aria-label="Портфолио в Telegram. Смотреть экраны" class="card-link case-card" data-project="portfolio" href="cases/portfolio.html">
-<div class="art-wrap"><div class="card-art"><img alt="" decoding="async" loading="lazy" src="assets/thumb-portfolio.webp"/></div></div>
-<div class="card-copy"><span class="project-kind">SmartCloser</span><h3>Портфолио в Telegram</h3>
-<p>Посетитель смотрит работы, узнаёт подробности и оставляет контакт прямо в боте.</p><span class="card-action">Смотреть экраны</span>
-</div>
-</a>
-</article><article class="project-card compact card-fortress picture-art" data-category="game" data-depth="" id="card-fortress">
-<a aria-label="Fortress. Об игре" class="card-link case-card" data-project="fortress" href="cases/fortress.html">
-<div class="art-wrap"><div class="card-art"><img alt="" decoding="async" loading="lazy" src="assets/thumb-fortress.webp"/></div></div>
-<div class="card-copy"><span class="project-kind">Игра для ПК</span><h3>Fortress</h3>
-<p>Моя игра об обороне крепости. Защищайте трое ворот, заряжайте оружие и взрывайте золотых демонов цепочкой.</p><span class="card-action">Об игре</span>
-</div>
-</a><a class="play-link" href="https://justlido.itch.io/fortress-demo">Играть на ПК</a>
-</article><article class="project-card compact card-tarot picture-art" data-category="dialogs" data-depth="" id="card-tarot">
-<a aria-label="Консультации с Tarot-ботом. Открыть меню" class="card-link case-card" data-project="tarot" href="cases/tarot.html">
-<div class="art-wrap"><div class="card-art"><img alt="" decoding="async" loading="lazy" src="assets/thumb-tarot.webp"/></div></div>
-<div class="card-copy"><span class="project-kind">Бот для специалиста</span><h3>Консультации с Tarot-ботом</h3>
-<p>Посетитель знакомится с услугой, получает расклад и может оставить контакт для консультации.</p><span class="card-action">Открыть меню</span>
-</div>
-</a>
-</article><article class="project-card compact card-qualifier picture-art" data-category="business" data-depth="" id="card-qualifier">
-<a aria-label="Отбор обращений. Разобрать анкету" class="card-link case-card" data-project="qualifier" href="cases/qualifier.html">
-<div class="art-wrap"><div class="card-art"><img alt="" decoding="async" loading="lazy" src="assets/thumb-qualifier.webp"/></div></div>
-<div class="card-copy"><span class="project-kind">LeadHarvester</span><h3>Отбор обращений</h3>
-<p>До первого разговора вы знаете, что нужно человеку, насколько срочно и есть ли бюджет.</p><span class="card-action">Разобрать анкету</span>
-</div>
-</a>
-</article><article class="project-card compact card-crm text-card" data-category="business" data-depth="" id="card-crm">
-<a aria-label="Работа с обращениями. Что умеет SimpleCRM" class="card-link case-card" data-project="crm" href="cases/crm.html">
-
-<div class="card-copy"><span class="project-kind">Распределение заявок</span><h3>Работа с обращениями</h3>
-<p>Назначьте ответственного за заявку. Команда видит статус и может вернуться к сохранённому ответу.</p><span class="card-action">Что умеет</span>
-</div>
-</a>
-</article><article class="project-card card-persona picture-art compact" data-category="dialogs" data-depth="" id="card-persona">
-<a aria-label="Диалог с персонажем. Прочитать диалог" class="card-link case-card" data-project="persona" href="cases/persona.html">
-<div class="art-wrap"><div class="card-art"><img alt="" decoding="async" loading="lazy" src="assets/thumb-persona.webp"/></div></div>
-<div class="card-copy"><span class="project-kind">AfterDark / Persona</span><h3>Диалог с персонажем</h3>
-<p>Человек выбирает героиню и сцену. Она отвечает в своём характере и помнит детали их разговора.</p><span class="card-action">Прочитать диалог</span>
-</div>
-</a>
-</article></div>
-<details class="archive" id="archive-projects"><summary><span>Архивные работы <small>4</small></span><svg aria-hidden="true" class="icon icon-plus" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></summary>
-<div class="archive-grid"><article class="project-card compact card-hair picture-art" data-category="business" data-depth="" id="card-hair">
-<a aria-label="Запись в салон красоты. Подробнее" class="card-link case-card" data-project="hair" href="cases/hair.html">
-<div class="art-wrap"><div class="card-art"><img alt="" decoding="async" loading="lazy" src="assets/thumb-hair.webp"/></div></div>
-<div class="card-copy"><span class="project-kind">DariaHairPro</span><h3>Запись в салон красоты</h3>
-<p>Посетитель выбирает процедуру для волос, сообщает контакт и желаемое время визита.</p><span class="card-action">Подробнее</span>
-</div>
-</a>
-</article><article class="project-card compact card-sofa picture-art" data-category="business" data-depth="" id="card-sofa">
-<a aria-label="Заявка на мебель. Подробнее" class="card-link case-card" data-project="sofa" href="cases/sofa.html">
-<div class="art-wrap"><div class="card-art"><img alt="" decoding="async" loading="lazy" src="assets/thumb-sofa.webp"/></div></div>
-<div class="card-copy"><span class="project-kind">SofaMaster</span><h3>Заявка на мебель</h3>
-<p>Заказчик указывает тип дивана, желаемый размер и бюджет. У мастера есть исходные данные для разговора.</p><span class="card-action">Подробнее</span>
-</div>
-</a>
-</article><article class="project-card compact card-clientflow picture-art" data-category="business" data-depth="" id="card-clientflow">
-<a aria-label="Заявка с комментарием. Подробнее" class="card-link case-card" data-project="clientflow" href="cases/clientflow.html">
-<div class="art-wrap"><div class="card-art"><img alt="" decoding="async" loading="lazy" src="assets/thumb-clientflow.webp"/></div></div>
-<div class="card-copy"><span class="project-kind">myClientFlow</span><h3>Заявка с комментарием</h3>
-<p>Человек оставляет имя, телефон и пояснение, с чем обращается.</p><span class="card-action">Подробнее</span>
-</div>
-</a>
-</article><article class="project-card compact card-lifesense picture-art" data-category="dialogs" data-depth="" id="card-lifesense">
-<a aria-label="Текстовый помощник. Подробнее" class="card-link case-card" data-project="lifesense" href="cases/lifesense.html">
-<div class="art-wrap"><div class="card-art"><img alt="" decoding="async" loading="lazy" src="assets/thumb-lifesense.webp"/></div></div>
-<div class="card-copy"><span class="project-kind">LifeSense</span><h3>Текстовый помощник</h3>
-<p>Человек пишет сообщение и получает короткий ответ модели.</p><span class="card-action">Подробнее</span>
-</div>
-</a>
-</article></div></details>
-<p aria-live="polite" class="sr-only" id="filter-result"></p>
-</div></section>
-
-<section class="section section--contact" id="contact" aria-labelledby="contact-heading">
-  <div class="container">
-    <div class="contact-box">
-      <div class="contact-box__left">
-        <h2 id="contact-heading">Связаться со мной</h2>
-        <p class="contact-text">Расскажите, что сейчас делаете вручную. Обсудим, какой шаг можно автоматизировать первым.</p>
-      </div>
-      <div class="contact-box__right">
-        <a class="contact-link" href="https://t.me/CVmorion">
-          <span class="contact-link__title">Telegram</span>
-          <span class="contact-link__value">@CVmorion</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="footer"><div class="container footer__inner"><span>Василий Осипов</span><a href="#top">Наверх</a></div></footer>
-
-<script id="catalog-data" type="application/json">[
-  {
-    "id": "booking",
-    "title": "Запись к специалисту",
-    "group": "business",
-    "cover": "massage-art",
-    "short": "Клиент находит свободное время для массажа. У специалиста выбранный час появляется в списке записей.",
-    "kind": "Бот для массажиста",
-    "status": "Галерея · архив ExpertFlowBot · Запись проверена в Telegram · Актуальная доступность — в карточке Telegram-портфолио",
-    "body": [
-      "В галерее можно пройти весь путь записи. На 15 февраля мест уже нет. Клиент выбирает 16 февраля и получает подтверждение на 11:00. Этот же час виден в списке специалиста.",
-      "Массажный проект mySoulRelax помогает выбрать день и время и сохранить запись. Его адрес — @mySoul_RelaxBot. Приветствие, обложка и учебная запись проверены через Telegram. В демонстрации реальное время у специалиста не бронируется; доступность показа указана в Telegram-портфолио."
-    ],
-    "images": [
-      {
-        "src": "assets/booking-start.webp",
-        "title": "Начало записи",
-        "caption": "В архивной версии ExpertFlowBot клиент открывает меню и нажимает «Записаться».",
-        "alt": "Приветствие ExpertFlowBot и кнопка «Записаться»."
-      },
-      {
-        "src": "assets/booking-times.webp",
-        "title": "Выбор свободного времени",
-        "caption": "На 15 февраля мест уже нет. На 16 февраля бот предлагает пять интервалов.",
-        "alt": "Сообщение о занятом дне и кнопки пяти свободных интервалов на 16 февраля."
-      },
-      {
-        "src": "assets/booking-confirmation.webp",
-        "title": "Подтверждение клиенту",
-        "caption": "Бот подтверждает запись на 16 февраля с 11:00 до 13:00.",
-        "alt": "Дата 16 февраля и время 11:00–13:00 указаны под сообщением «Запись подтверждена»."
-      },
-      {
-        "src": "assets/booking-register.webp",
-        "title": "Запись в списке специалиста",
-        "caption": "В списке записей есть 16 февраля, 11:00. Идентификаторы скрыты.",
-        "alt": "Административный список с записью на 16 февраля в 11:00."
-      }
-    ],
-    "cta": "Посмотреть запись",
-    "actions": [
-      {
-        "text": "Адрес проекта · @mySoul_RelaxBot",
-        "href": "https://t.me/mySoul_RelaxBot"
-      },
-      {
-        "text": "Попросить показать",
-        "href": "https://t.me/CVmorion"
-      }
-    ],
-    "featured": true,
-    "archive": false,
-    "shape": "art",
-    "thumb": "assets/thumb-booking.webp"
-  },
-  {
-    "id": "persona",
-    "title": "Диалог с персонажем",
-    "group": "dialogs",
-    "cover": "persona-art",
-    "short": "Человек выбирает героиню и сцену. Она отвечает в своём характере и помнит детали их разговора.",
-    "kind": "AfterDark / Persona",
-    "status": "Переписка · архив Luna Stay · Показ по договорённости · Актуальная доступность — в карточке Telegram-портфолио",
-    "body": [
-      "В переписке собеседник спрашивает, как героиня научилась держаться собранно. Следующий его вопрос продолжает ту же тему. Оба сообщения и ответы можно прочитать в галерее.",
-      "AfterDark и Persona используют общую основу. Сохранение памяти после перезапуска проверялось отдельно. Для показа можно выбрать персонажа и сцену.",
-      "Адрес бота этого проекта — @AfterDarkStayBot. Доступность живого показа нужно уточнить у Василия."
-    ],
-    "images": [
-      {
-        "src": "assets/persona-dialog.webp",
-        "title": "Вопрос героине",
-        "caption": "Собеседник спрашивает, всегда ли героиня была собранной. Она рассказывает о сложных решениях.",
-        "alt": "Вопрос героине"
-      },
-      {
-        "src": "assets/persona-followup.webp",
-        "title": "Продолжение разговора",
-        "caption": "Собеседник уточняет, какие решения давались тяжелее. Героиня продолжает начатую тему.",
-        "alt": "Продолжение разговора"
-      }
-    ],
-    "cta": "Прочитать диалог",
-    "actions": [
-      {
-        "text": "Адрес проекта · @AfterDarkStayBot",
-        "href": "https://t.me/AfterDarkStayBot"
-      },
-      {
-        "text": "Попросить показать",
-        "href": "https://t.me/CVmorion"
-      }
-    ],
-    "featured": false,
-    "archive": false,
-    "shape": "art",
-    "thumb": "assets/thumb-persona.webp"
-  },
-  {
-    "id": "portfolio",
-    "title": "Портфолио в Telegram",
-    "group": "business",
-    "cover": "portfolio-art",
-    "short": "Посетитель смотрит работы, узнаёт подробности и оставляет контакт прямо в боте.",
-    "kind": "SmartCloser",
-    "status": "Настоящие экраны портфолио · Показ по договорённости · Актуальная доступность — в карточке Telegram-портфолио",
-    "body": [
-      "Я собрал свои проекты в одном Telegram-боте. Можно выбрать пример, выяснить, чем он полезен, и перейти к обсуждению.",
-      "В собственной форме портфолио контакт сохраняется сразу после ввода. На снимках видно меню, открытую карточку и ответ после сохранения.",
-      "Адрес бота этого проекта — @SmartCloser15Bot. Доступность живого показа нужно уточнить у Василия."
-    ],
-    "images": [
-      {
-        "src": "assets/portfolio-welcome.webp",
-        "title": "Вход в портфолио",
-        "caption": "Посетитель видит, какие задачи решают боты, и кнопку «Примеры работ».",
-        "alt": "Вход в портфолио"
-      },
-      {
-        "src": "assets/portfolio-projects.webp",
-        "title": "Выбор примера",
-        "caption": "Меню на снимке ведёт к сценариям заявки, документов, записи и диалога.",
-        "alt": "Выбор примера"
-      },
-      {
-        "src": "assets/portfolio-case.webp",
-        "title": "Карточка работы",
-        "caption": "За объяснением формы следуют действия «Оставить заявку» и «Обсудить задачу».",
-        "alt": "Карточка работы"
-      },
-      {
-        "src": "assets/portfolio-form.webp",
-        "title": "Ответ после сохранения",
-        "caption": "Бот подтверждает, что контакт сохранён. Можно вернуться к работам.",
-        "alt": "Ответ после сохранения"
-      }
-    ],
-    "cta": "Смотреть экраны",
-    "actions": [
-      {
-        "text": "Адрес проекта · @SmartCloser15Bot",
-        "href": "https://t.me/SmartCloser15Bot"
-      },
-      {
-        "text": "Попросить показать",
-        "href": "https://t.me/CVmorion"
-      }
-    ],
-    "featured": false,
-    "archive": false,
-    "shape": "art",
-    "thumb": "assets/thumb-portfolio.webp"
-  },
-  {
-    "id": "leads",
-    "title": "Бот для приёма заявок",
-    "group": "business",
-    "cover": "intake-check",
-    "short": "Имя и контакт можно исправить перед отправкой. Показываю одну заявку вплоть до списка у владельца.",
-    "kind": "Форма с подтверждением",
-    "status": "Четыре фрагмента одного обращения · Показ по договорённости",
-    "body": [
-      "Сначала человек проверяет оба поля. После отправки видит номер заявки. У ответственного есть карточка и сохранённый список — к контакту можно вернуться позже.",
-      "В примере карточка и список открыты с правами владельца в одном чате. Совпадают номер 1 и время 20:28. Личные данные на кадрах скрыты."
-    ],
-    "images": [
-      {
-        "src": "assets/intake-check.webp",
-        "title": "Перед отправкой",
-        "caption": "Клиент может исправить имя или контакт, отправить заявку либо отменить её.",
-        "alt": "Сводка с полями имени и контакта, кнопками отправки, исправления и отмены."
-      },
-      {
-        "src": "assets/intake-saved.webp",
-        "title": "Заявка №1 сохранена",
-        "caption": "Бот сообщает клиенту номер заявки и статус отправки уведомления.",
-        "alt": "Ответ бота: заявка №1 сохранена, уведомление отправлено ответственному."
-      },
-      {
-        "src": "assets/intake-notice.webp",
-        "title": "Новая заявка у ответственного",
-        "caption": "В карточке №1 есть имя, контакт и время обращения. Личные данные на снимке скрыты.",
-        "alt": "Сообщение «Новая заявка №1» с полями имени, контакта и времени."
-      },
-      {
-        "src": "assets/intake-list.webp",
-        "title": "Та же заявка в списке",
-        "caption": "В списке обращений видна заявка №1 с тем же временем. К ней можно вернуться после разговора.",
-        "alt": "Список с одной сохранённой заявкой №1 и статусом уведомления."
-      }
-    ],
-    "cta": "Проследить заявку",
-    "actions": [
-      {
-        "text": "Попросить показать",
-        "href": "https://t.me/CVmorion"
-      }
-    ],
-    "featured": true,
-    "archive": false,
-    "shape": "screen",
-    "thumb": "assets/intake-check.webp"
-  },
-  {
-    "id": "fortress",
-    "title": "Fortress",
-    "group": "game",
-    "cover": "fortress-gameplay",
-    "short": "Моя игра об обороне крепости. Защищайте трое ворот, заряжайте оружие и взрывайте золотых демонов цепочкой.",
-    "kind": "Игра для ПК",
-    "status": "Браузерная демоверсия · 10 минут активной игры",
-    "body": [
-      "Я разрабатываю Fortress под именем JustLido. Вы управляете героем, пока бойцы и турели прикрывают подступы. Усиленные выстрелы разным оружием позволяют устроить цепной взрыв.",
-      "Демо запускается в браузере компьютера. Для игры нужны клавиатура и мышь."
-    ],
-    "images": [
-      {
-        "src": "assets/fortress-gameplay.webp",
-        "title": "Оборона крепости",
-        "caption": "Игровой кадр с официальной страницы браузерной демоверсии.",
-        "alt": "Роботы и герой отбивают атаку на крепость среди демонов и вспышек выстрелов."
-      }
-    ],
-    "cta": "Об игре",
-    "actions": [
-      {
-        "text": "Играть на itch.io",
-        "href": "https://justlido.itch.io/fortress-demo"
-      }
-    ],
-    "featured": false,
-    "archive": false,
-    "shape": "art",
-    "thumb": "assets/thumb-fortress.webp"
-  },
-  {
-    "id": "tarot",
-    "title": "Консультации с Tarot-ботом",
-    "group": "dialogs",
-    "cover": "tarot-art",
-    "short": "Посетитель знакомится с услугой, получает расклад и может оставить контакт для консультации.",
-    "kind": "Бот для специалиста",
-    "status": "Архивное меню SoulTarotBot · Показ по договорённости · Актуальная доступность — в карточке Telegram-портфолио",
-    "body": [
-      "В меню есть расклад, услуги и запись. В проверенном сценарии бот сохраняет три карты и учитывает их при следующем вопросе. Для консультации посетитель может оставить контакт.",
-      "В галерее показано историческое меню. Расклад в этом проекте — развлекательная практика для размышления.",
-      "Адрес бота этого проекта — @mySoulTarotBot. Доступность живого показа нужно уточнить у Василия."
-    ],
-    "images": [
-      {
-        "src": "assets/tarot-menu.webp",
-        "title": "С чего начинает посетитель",
-        "caption": "В архивном меню видны «Получить расклад», «Записаться на расклад» и услуги.",
-        "alt": "С чего начинает посетитель"
-      },
-      {
-        "src": "assets/tarot-art.webp",
-        "title": "Обложка Tarot-бота",
-        "caption": "Иллюстрация из проекта mySoulTarotBot.",
-        "alt": "Обложка Tarot-бота"
-      }
-    ],
-    "cta": "Открыть меню",
-    "actions": [
-      {
-        "text": "Адрес проекта · @mySoulTarotBot",
-        "href": "https://t.me/mySoulTarotBot"
-      },
-      {
-        "text": "Попросить показать",
-        "href": "https://t.me/CVmorion"
-      }
-    ],
-    "featured": false,
-    "archive": false,
-    "shape": "art",
-    "thumb": "assets/thumb-tarot.webp"
-  },
-  {
-    "id": "knowledge",
-    "title": "Ответы по рабочим инструкциям",
-    "group": "business",
-    "cover": "instruction-excerpt",
-    "short": "Сотрудник задаёт вопрос в Telegram и видит, из какого пункта взялся ответ.",
-    "kind": "Помощник в Telegram",
-    "status": "Пример на учебных данных",
-    "body": [
-      "Сотрудник задаёт вопрос и получает короткий ответ с указанием пункта инструкции. Так можно быстро уточнить порядок переноса записи, доступа к сервису или оформления отпуска."
-    ],
-    "images": [],
-    "cta": "Попробовать пример",
-    "actions": [
-      {
-        "text": "Попробовать пример",
-        "href": "cases/knowledge.html"
-      },
-      {
-        "text": "Обсудить задачу",
-        "href": "https://t.me/CVmorion"
-      }
-    ],
-    "featured": false,
-    "archive": false,
-    "shape": "art",
-    "thumb": "assets/thumb-knowledge-preview.webp"
-  },
-  {
-    "id": "qualifier",
-    "title": "Отбор обращений",
-    "group": "business",
-    "cover": "lead-questions",
-    "short": "До первого разговора вы знаете, что нужно человеку, насколько срочно и есть ли бюджет.",
-    "kind": "LeadHarvester",
-    "status": "Схема проверенной анкеты · Показ по договорённости",
-    "body": [
-      "Бот спрашивает о типе запроса, срочности и бюджете. По заданному правилу рассчитывает приоритет и сохраняет обращение.",
-      "Для вашего проекта согласуем вопросы и правила отбора заявок."
-    ],
-    "images": [
-      {
-        "src": "assets/lead-questions.webp",
-        "title": "Три вопроса для отбора",
-        "caption": "Схема воспроизводит смысл вопросов LeadHarvester. В Telegram варианты ответов показаны кнопками.",
-        "alt": "Три вопроса для отбора"
-      }
-    ],
-    "cta": "Разобрать анкету",
-    "actions": [
-      {
-        "text": "Попросить показать",
-        "href": "https://t.me/CVmorion"
-      }
-    ],
-    "featured": false,
-    "archive": false,
-    "shape": "art",
-    "thumb": "assets/thumb-qualifier.webp"
-  },
-  {
-    "id": "crm",
-    "title": "Работа с обращениями",
-    "group": "business",
-    "cover": "text",
-    "short": "Назначьте ответственного за заявку. Команда видит статус и может вернуться к сохранённому ответу.",
-    "kind": "Распределение заявок",
-    "status": "Проверенный сценарий SimpleCRM",
-    "body": [
-      "Назначьте ответственного за заявку и ответьте на неё. Статус обновится, а ответ останется в истории.",
-      "Проверены назначение, смена статуса и сохранение ответа. В проверке один участник выполнял обе роли."
-    ],
-    "images": [],
-    "cta": "Что умеет",
-    "actions": [
-      {
-        "text": "Обсудить подключение",
-        "href": "https://t.me/CVmorion"
-      }
-    ],
-    "featured": false,
-    "archive": false,
-    "shape": "text"
-  },
-  {
-    "id": "hair",
-    "title": "Запись в салон красоты",
-    "group": "business",
-    "cover": "hair-art",
-    "short": "Посетитель выбирает процедуру для волос, сообщает контакт и желаемое время визита.",
-    "kind": "DariaHairPro",
-    "status": "Архив · обложка и сценарий по коду · Показ по договорённости",
-    "body": [
-      "Бот салона помогает выбрать процедуру и собирает сведения для записи. Желаемое время передаётся вместе с контактом."
-    ],
-    "images": [
-      {
-        "src": "assets/hair-art.webp",
-        "title": "Обложка бота салона",
-        "caption": "Исходная иллюстрация DariaHairPro. Она знакомит с тематикой процедур для волос.",
-        "alt": "Обложка бота салона"
-      }
-    ],
-    "cta": "Подробнее",
-    "actions": [
-      {
-        "text": "Попросить показать",
-        "href": "https://t.me/CVmorion"
-      }
-    ],
-    "featured": false,
-    "archive": true,
-    "shape": "art",
-    "thumb": "assets/thumb-hair.webp"
-  },
-  {
-    "id": "sofa",
-    "title": "Заявка на мебель",
-    "group": "business",
-    "cover": "sofa-art",
-    "short": "Заказчик указывает тип дивана, желаемый размер и бюджет. У мастера есть исходные данные для разговора.",
-    "kind": "SofaMaster",
-    "status": "Архив · обложка и сценарий по коду · Показ по договорённости",
-    "body": [
-      "Бот мебельной студии собирает пожелания по изготовлению дивана. Клиент выбирает прямую, угловую или модульную модель и оставляет контакт."
-    ],
-    "images": [
-      {
-        "src": "assets/sofa-art.webp",
-        "title": "Обложка мебельного проекта",
-        "caption": "Иллюстрация из проекта SofaMaster. Сценарий относится к изготовлению диванов.",
-        "alt": "Обложка мебельного проекта"
-      }
-    ],
-    "cta": "Подробнее",
-    "actions": [
-      {
-        "text": "Попросить показать",
-        "href": "https://t.me/CVmorion"
-      }
-    ],
-    "featured": false,
-    "archive": true,
-    "shape": "art",
-    "thumb": "assets/thumb-sofa.webp"
-  },
-  {
-    "id": "clientflow",
-    "title": "Заявка с комментарием",
-    "group": "business",
-    "cover": "clientflow-fields",
-    "short": "Человек оставляет имя, телефон и пояснение, с чем обращается.",
-    "kind": "myClientFlow",
-    "status": "Архив · схема полей по коду · Показ по договорённости",
-    "body": [
-      "Эта форма подходит для обратного звонка, когда важно заранее узнать тему обращения. Поля относятся к отдельному проекту myClientFlow."
-    ],
-    "images": [
-      {
-        "src": "assets/clientflow-fields.webp",
-        "title": "Поля короткой формы",
-        "caption": "Схема трёх полей архивного проекта: имя, телефон и комментарий.",
-        "alt": "Поля короткой формы"
-      }
-    ],
-    "cta": "Подробнее",
-    "actions": [
-      {
-        "text": "Попросить показать",
-        "href": "https://t.me/CVmorion"
-      }
-    ],
-    "featured": false,
-    "archive": true,
-    "shape": "art",
-    "thumb": "assets/thumb-clientflow.webp"
-  },
-  {
-    "id": "lifesense",
-    "title": "Текстовый помощник",
-    "group": "dialogs",
-    "cover": "lifesense-flow",
-    "short": "Человек пишет сообщение и получает короткий ответ модели.",
-    "kind": "LifeSense",
-    "status": "Архив · схема диалога по коду · Показ по договорённости",
-    "body": [
-      "В этой версии LifeSense пользователь вводит текст, а бот возвращает короткий ответ языковой модели. Пример показывает простое общение в Telegram."
-    ],
-    "images": [
-      {
-        "src": "assets/lifesense-flow.webp",
-        "title": "Устройство диалога",
-        "caption": "Схема обмена сообщением и ответом в архивной версии LifeSense.",
-        "alt": "Устройство диалога"
-      }
-    ],
-    "cta": "Подробнее",
-    "actions": [
-      {
-        "text": "Попросить показать",
-        "href": "https://t.me/CVmorion"
-      }
-    ],
-    "featured": false,
-    "archive": true,
-    "shape": "art",
-    "thumb": "assets/thumb-lifesense.webp"
-  }
-]</script>
-</body>
+    </footer>
+    <script defer src="folio.js"></script>
+  </body>
 </html>

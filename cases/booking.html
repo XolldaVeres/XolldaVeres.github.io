@@ -1,29 +1,204 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#100d19" name="theme-color"/>
-<meta content="Портфолио Василия Осипова. Telegram-боты для записи, заявок, диалогов и работы с инструкциями. Реальные экраны проектов и игра Fortress." name="description"/>
-<title>Запись к специалисту · Василий Осипов</title>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142320'/%3E%3Cpath d='M6 7h15v12h-9l-6 4zM24 12h2v14l-5-4h-6' fill='none' stroke='%23c5e6ad' stroke-width='1.7'/%3E%3C/svg%3E" rel="icon"/>
-
-
-<link href="../style.css" rel="stylesheet"/><link href="../dialog.css" rel="stylesheet"/><link href="../css/base.css" rel="stylesheet"/><link href="../css/layout.css" rel="stylesheet"/><link href="../css/components.css" rel="stylesheet"/><link href="../css/sections.css" rel="stylesheet"/><link href="../css/responsive.css" rel="stylesheet"/><link href="../classic.css" rel="stylesheet"/></head>
-<body class="classic classic-detail" id="top"><div class="site-bg"></div><div class="site-noise"></div><div class="orb orb--one"></div><div class="orb orb--two"></div><header class="header" id="header">
-<div class="container header__inner">
-<a class="brand" href="../index.html#top"><span aria-hidden="true" class="brand__mark">&lt;/&gt;</span>
-<span class="brand__text"><span class="brand__title">VASILII OSIPOV</span><span class="brand__sub">AI Automation Developer</span></span>
-</a>
-<nav aria-label="Основная навигация" class="nav">
-<a href="../index.html#works">Работы</a><a href="../index.html#contact">Контакты</a>
-</nav>
-<a class="header__cta" href="../index.html#contact">Связаться</a>
-</div>
-</header>
-<main class="case-page wrap"><a class="back" href="../index.html#card-booking">К работам</a><h1>Запись к специалисту</h1><p class="case-status">Галерея · архив ExpertFlowBot · Запись проверена в Telegram · Актуальная доступность — в карточке Telegram-портфолио</p><p>В галерее можно пройти весь путь записи. На 15 февраля мест уже нет. Клиент выбирает 16 февраля и получает подтверждение на 11:00. Этот же час виден в списке специалиста.</p><p>Массажный проект mySoulRelax помогает выбрать день и время и сохранить запись. Его адрес — @mySoul_RelaxBot. Приветствие, обложка и учебная запись проверены через Telegram. В демонстрации реальное время у специалиста не бронируется; доступность показа указана в Telegram-портфолио.</p><div class="static-gallery"><figure><a href="../assets/booking-start.webp"><img alt="Приветствие ExpertFlowBot и кнопка «Записаться»." loading="lazy" src="../assets/booking-start.webp"/></a><figcaption><strong>Начало записи</strong><span>В архивной версии ExpertFlowBot клиент открывает меню и нажимает «Записаться».</span></figcaption></figure>
-<figure><a href="../assets/booking-times.webp"><img alt="Сообщение о занятом дне и кнопки пяти свободных интервалов на 16 февраля." loading="lazy" src="../assets/booking-times.webp"/></a><figcaption><strong>Выбор свободного времени</strong><span>На 15 февраля мест уже нет. На 16 февраля бот предлагает пять интервалов.</span></figcaption></figure>
-<figure><a href="../assets/booking-confirmation.webp"><img alt="Дата 16 февраля и время 11:00–13:00 указаны под сообщением «Запись подтверждена»." loading="lazy" src="../assets/booking-confirmation.webp"/></a><figcaption><strong>Подтверждение клиенту</strong><span>Бот подтверждает запись на 16 февраля с 11:00 до 13:00.</span></figcaption></figure>
-<figure><a href="../assets/booking-register.webp"><img alt="Административный список с записью на 16 февраля в 11:00." loading="lazy" src="../assets/booking-register.webp"/></a><figcaption><strong>Запись в списке специалиста</strong><span>В списке записей есть 16 февраля, 11:00. Идентификаторы скрыты.</span></figcaption></figure>
-</div><div class="actions"><a class="btn outline" href="https://t.me/mySoul_RelaxBot">Адрес проекта · @mySoul_RelaxBot</a><a class="btn outline" href="https://t.me/CVmorion">Попросить показать</a></div></main><script defer="" src="../classic-motion.js"></script></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Запись к специалисту · Василий Осипов</title>
+    <meta
+      name="description"
+      content="Два человека открыли расписание одновременно. Оба увидели свободное время на 11:00. Как сделать так, чтобы мастеру не пришлось отменять второй визит?"
+    />
+    <meta name="theme-color" content="#f8f9fc" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="../assets/vasilii.webp" />
+    <link rel="stylesheet" href="../folio.css" />
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">К содержанию</a>
+    <header class="wrap bar" id="header">
+      <a href="../index.html#top" class="brand"
+        ><img src="../images/port1.jpg" width="39" height="39" alt="" />Василий Осипов</a
+      >
+      <nav aria-label="Навигация">
+        <a href="../index.html#works">Проекты</a><a href="../index.html#about">Обо мне</a
+        ><a href="https://github.com/XolldaVeres"
+          >GitHub
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg></a
+        ><a href="#contact">Контакты</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap page">
+      <a class="back" href="../index.html#card-booking">← К работам</a>
+      <h1>Запись к специалисту</h1>
+      <p class="lead">
+        Два человека открыли расписание одновременно. Оба увидели свободное время на 11:00. Как
+        сделать так, чтобы мастеру не пришлось отменять второй визит?
+      </p>
+      <section class="panel" id="try" data-case="booking">
+        <h2>Попробуйте занять один час</h2>
+        <p class="note">
+          Сначала выберите, кто успел первым. Затем попробуйте занять тот же час вторым клиентом.
+        </p>
+        <div class="inline" id="buttons"></div>
+        <div class="box" id="output" role="status"></div>
+        <p class="small">
+          Интерактивная схема. Состояние хранится в этой вкладке, данные вымышлены.
+        </p>
+      </section>
+      <article class="prose">
+        <h2>Заказ и последующая доработка</h2>
+        <p>
+          В оплаченный заказ входил бот для массажиста. Я прошёл запись как клиент и проверил у
+          мастера, что дата и время совпали. В этом примере можно проверить спор за один интервал.
+        </p>
+        <p>
+          В отдельной версии с SQLite клиент может подтвердить визит, перенести его и добавить
+          событие в календарь. После переноса ответ «Я приду» нужно дать заново. Мастер видит
+          список записавшихся без ответа. Хранение в SQLite и Google Sheets — два разных режима. На
+          сервере заказчика новая версия не запускалась.
+        </p>
+      </article>
+      <h2>Проверка на локальном стенде</h2>
+      <p class="muted">
+        Это экраны работающих обработчиков Python с имитацией Telegram. Нажмите на снимок, чтобы
+        увеличить.
+      </p>
+      <div class="gallery capture">
+        <figure>
+          <a href="../assets/booking-reply.jpg"
+            ><img
+              src="../assets/booking-reply.jpg"
+              loading="lazy"
+              alt="Клиент подтвердил, что придёт"
+          /></a>
+          <figcaption>
+            <strong>Клиент подтвердил, что придёт</strong>Сначала клиент видит время в списке своих
+            записей. Кнопка «Я приду» сообщает мастеру об этом визите.
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="../assets/booking-owner.jpg"
+            ><img src="../assets/booking-owner.jpg" loading="lazy" alt="Мастер получил ответ"
+          /></a>
+          <figcaption>
+            <strong>Мастер получил ответ</strong>В расписании на тот же час виден один
+            подтверждённый визит и ответ клиента.
+          </figcaption>
+        </figure>
+      </div>
+      <details class="panel">
+        <summary>Архив другой версии записи · ExpertFlowBot</summary>
+        <div class="gallery">
+          <figure>
+            <a href="../assets/booking-start.webp"
+              ><img
+                alt="Приветствие ExpertFlowBot и кнопка «Записаться»."
+                loading="lazy"
+                src="../assets/booking-start.webp"
+            /></a>
+            <figcaption>
+              <strong>Начало записи</strong
+              ><span
+                >В архивной версии ExpertFlowBot клиент открывает меню и нажимает
+                «Записаться».</span
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <a href="../assets/booking-times.webp"
+              ><img
+                alt="Сообщение о занятом дне и кнопки пяти свободных интервалов на 16 февраля."
+                loading="lazy"
+                src="../assets/booking-times.webp"
+            /></a>
+            <figcaption>
+              <strong>Выбор свободного времени</strong
+              ><span
+                >На 15 февраля мест уже нет. На 16 февраля бот предлагает пять интервалов.</span
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <a href="../assets/booking-confirmation.webp"
+              ><img
+                alt="Дата 16 февраля и время 11:00–13:00 указаны под сообщением «Запись подтверждена»."
+                loading="lazy"
+                src="../assets/booking-confirmation.webp"
+            /></a>
+            <figcaption>
+              <strong>Подтверждение клиенту</strong
+              ><span>Бот подтверждает запись на 16 февраля с 11:00 до 13:00.</span>
+            </figcaption>
+          </figure>
+          <figure>
+            <a href="../assets/booking-register.webp"
+              ><img
+                alt="Административный список с записью на 16 февраля в 11:00."
+                loading="lazy"
+                src="../assets/booking-register.webp"
+            /></a>
+            <figcaption>
+              <strong>Запись в списке специалиста</strong
+              ><span>В списке записей есть 16 февраля, 11:00. Идентификаторы скрыты.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </details>
+      <div class="links" style="margin-top: 32px">
+        <a class="btn primary" href="https://t.me/CVmorion"
+          >Обсудить похожую задачу
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg></a
+        ><a href="../index.html#works" class="textlink">К другим проектам</a>
+      </div>
+    </main>
+    <footer class="footer" id="contact">
+      <div class="wrap">
+        <div class="pair">
+          <div>
+            <h2 id="contact-heading">Обсудим задачу?</h2>
+            <p>
+              Напишите, где сейчас теряется время и что должно получиться в конце. Можно начать с
+              одного примера.
+            </p>
+          </div>
+          <a class="btn" href="https://t.me/CVmorion"
+            >Telegram · @CVmorion
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
+        </div>
+        <div class="pair under">
+          <a href="../index.html#top">Василий Осипов ↑</a><span>Хабаровск · Удалённо</span
+          ><a href="https://github.com/XolldaVeres"
+            >GitHub
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <script defer src="../folio.js"></script>
+  </body>
+</html>

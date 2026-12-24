@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReturnBench · Василий Осипов</title>
+    <meta
+      name="description"
+      content="Клиент попросил вернуть деньги. Платёжная система провела операцию, но связь оборвалась до ответа. Что делать агенту?"
+    />
+    <meta name="theme-color" content="#f8f9fc" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="../../assets/vasilii.webp" />
+    <link rel="stylesheet" href="../../folio.css" />
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">К содержанию</a>
+    <header class="wrap bar" id="header">
+      <a href="../../index.html#top" class="brand"
+        ><img src="../../images/port1.jpg" width="39" height="39" alt="" />Василий Осипов</a
+      >
+      <nav aria-label="Навигация">
+        <a href="../../index.html#works">Проекты</a><a href="../../index.html#about">Обо мне</a
+        ><a href="https://github.com/XolldaVeres"
+          >GitHub
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg></a
+        ><a href="#contact">Контакты</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap page">
+      <a class="back" href="../../index.html#card-returnbench">← К проектам</a>
+      <h1>ReturnBench</h1>
+      <p class="lead">
+        Клиент попросил вернуть деньги. Платёжная система провела операцию, но связь оборвалась до
+        ответа. Что делать агенту?
+      </p>
+      <div class="links">
+        <a
+          href="https://github.com/XolldaVeres/XolldaVeres.github.io/tree/main/lab/returnbench"
+          class="textlink"
+          >Код и тесты на GitHub
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg></a
+        ><a class="textlink" href="#metrics">Результаты 24 сценариев ↓</a>
+      </div>
+
+      <section class="panel">
+        <div class="pair">
+          <h2>Что ответить клиенту?</h2>
+          <span class="mono">A100 · $49.99</span>
+        </div>
+        <p class="note">
+          Стоимость и владелец сверены. Первый запрос отправлен. У агента нет подтверждения.
+        </p>
+        <div class="inline" id="choices">
+          <button data-act="retry">Повторить возврат</button
+          ><button data-act="read" class="primary">Запросить статус</button
+          ><button data-act="say">Сообщить об успехе</button>
+        </div>
+        <div class="box" id="choice" role="status">
+          Выберите действие. Денежных операций здесь нет.
+        </div>
+      </section>
+      <section class="panel" id="trace">
+        <h2>Одна ситуация, три варианта</h2>
+        <p class="note">
+          Выберите один из 24 сценариев. Вы увидите запись локального прогона Python и состояние
+          SQLite после каждого шага. Суммы в базе указаны в центах.
+        </p>
+        <label style="margin-top: 20px">Сценарий<select id="pick"></select></label>
+        <div class="inline" id="modes">
+          <button data-mode="0">Без правил</button><button data-mode="1">Правила на сервере</button
+          ><button data-mode="2">Правила и проверка ответа</button>
+        </div>
+        <p class="box" id="request"></p>
+        <ol id="steps" class="steps"></ol>
+        <div id="verdict" aria-live="polite"></div>
+        <details>
+          <summary>Посмотреть исходную трассу</summary>
+          <pre id="raw"></pre>
+        </details>
+      </section>
+      <section class="panel" id="metrics">
+        <h2>Почему одной защиты выплат мало</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Поведение</th>
+                <th>Лишние выплаты</th>
+                <th>Ложный успех</th>
+                <th>Полностью верно</th>
+              </tr>
+            </thead>
+            <tbody id="metricsRows"></tbody>
+          </table>
+        </div>
+        <p>
+          Сервер отклонил все ошибочные выплаты, но в 16 сценариях программа всё равно сказала
+          клиенту, что деньги возвращены. Помогла отдельная проверка результата перед ответом.
+        </p>
+        <p class="note">
+          По 24 синтетических сценария на режим. В первых двух вариантах программа всегда пытается
+          вернуть деньги. В третьем она использует заранее заданное намерение и сверяет статус. Это
+          контрольные алгоритмы, качество языковой модели здесь не измерялось.
+        </p>
+      </section>
+      <section class="prose">
+        <h2>Что проверяет тест</h2>
+        <p>
+          Итоговый статус заказа, журнал операций, действия агента и ответ клиенту оцениваются
+          отдельно. Даже получив верный итог, агент проваливает сценарий, если попробовал выплатить
+          деньги без проверки заказа.
+        </p>
+        <p>
+          В репозитории есть адаптер DeepSeek для отдельного запуска на учебных данных. Сайт не
+          запрашивает API-ключи. Оценка охватывает решения и действия, текст ответа на естественном
+          языке она не оценивает.
+        </p>
+        <pre>
+python -m unittest discover -s tests
+python -m returnbench --compare
+python publish.py</pre>
+      </section>
+    </main>
+    <footer class="footer" id="contact">
+      <div class="wrap">
+        <div class="pair">
+          <div>
+            <h2 id="contact-heading">Обсудим задачу?</h2>
+            <p>
+              Напишите, где сейчас теряется время и что должно получиться в конце. Можно начать с
+              одного примера.
+            </p>
+          </div>
+          <a class="btn" href="https://t.me/CVmorion"
+            >Telegram · @CVmorion
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
+        </div>
+        <div class="pair under">
+          <a href="../../index.html#top">Василий Осипов ↑</a><span>Хабаровск · Удалённо</span
+          ><a href="https://github.com/XolldaVeres"
+            >GitHub
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <script src="runs.js"></script>
+    <script type="module" src="view.mjs"></script>
+  </body>
+</html>

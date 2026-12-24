@@ -1,26 +1,131 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#100d19" name="theme-color"/>
-<meta content="Портфолио Василия Осипова. Telegram-боты для записи, заявок, диалогов и работы с инструкциями. Реальные экраны проектов и игра Fortress." name="description"/>
-<title>Fortress · Василий Осипов</title>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142320'/%3E%3Cpath d='M6 7h15v12h-9l-6 4zM24 12h2v14l-5-4h-6' fill='none' stroke='%23c5e6ad' stroke-width='1.7'/%3E%3C/svg%3E" rel="icon"/>
-
-
-<link href="../style.css" rel="stylesheet"/><link href="../dialog.css" rel="stylesheet"/><link href="../css/base.css" rel="stylesheet"/><link href="../css/layout.css" rel="stylesheet"/><link href="../css/components.css" rel="stylesheet"/><link href="../css/sections.css" rel="stylesheet"/><link href="../css/responsive.css" rel="stylesheet"/><link href="../classic.css" rel="stylesheet"/></head>
-<body class="classic classic-detail" id="top"><div class="site-bg"></div><div class="site-noise"></div><div class="orb orb--one"></div><div class="orb orb--two"></div><header class="header" id="header">
-<div class="container header__inner">
-<a class="brand" href="../index.html#top"><span aria-hidden="true" class="brand__mark">&lt;/&gt;</span>
-<span class="brand__text"><span class="brand__title">VASILII OSIPOV</span><span class="brand__sub">AI Automation Developer</span></span>
-</a>
-<nav aria-label="Основная навигация" class="nav">
-<a href="../index.html#works">Работы</a><a href="../index.html#contact">Контакты</a>
-</nav>
-<a class="header__cta" href="../index.html#contact">Связаться</a>
-</div>
-</header>
-<main class="case-page wrap"><a class="back" href="../index.html#card-fortress">К работам</a><h1>Fortress</h1><p class="case-status">Браузерная демоверсия · 10 минут активной игры</p><p>Я разрабатываю Fortress под именем JustLido. Вы управляете героем, пока бойцы и турели прикрывают подступы. Усиленные выстрелы разным оружием позволяют устроить цепной взрыв.</p><p>Демо запускается в браузере компьютера. Для игры нужны клавиатура и мышь.</p><div class="static-gallery"><figure><a href="../assets/fortress-gameplay.webp"><img alt="Роботы и герой отбивают атаку на крепость среди демонов и вспышек выстрелов." loading="lazy" src="../assets/fortress-gameplay.webp"/></a><figcaption><strong>Оборона крепости</strong><span>Игровой кадр с официальной страницы браузерной демоверсии.</span></figcaption></figure>
-</div><div class="actions"><a class="btn outline" href="https://justlido.itch.io/fortress-demo">Играть на itch.io</a></div></main><script defer="" src="../classic-motion.js"></script></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fortress · Василий Осипов</title>
+    <meta
+      name="description"
+      content="Игра на десять минут в браузере. Герой перемещается по карте, пока бойцы и турели прикрывают подступы к крепости."
+    />
+    <meta name="theme-color" content="#f8f9fc" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="../assets/vasilii.webp" />
+    <link rel="stylesheet" href="../folio.css" />
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">К содержанию</a>
+    <header class="wrap bar" id="header">
+      <a href="../index.html#top" class="brand"
+        ><img src="../images/port1.jpg" width="39" height="39" alt="" />Василий Осипов</a
+      >
+      <nav aria-label="Навигация">
+        <a href="../index.html#works">Проекты</a><a href="../index.html#about">Обо мне</a
+        ><a href="https://github.com/XolldaVeres"
+          >GitHub
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg></a
+        ><a href="#contact">Контакты</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap page">
+      <a class="back" href="../index.html#card-fortress">← К работам</a>
+      <h1>Fortress</h1>
+      <p class="lead">
+        Игра на десять минут в браузере. Герой перемещается по карте, пока бойцы и турели
+        прикрывают подступы к крепости.
+      </p>
+      <div class="links">
+        <a href="https://justlido.itch.io/fortress-demo" class="textlink"
+          >Играть на itch.io
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg
+        ></a>
+      </div>
+      <article class="prose">
+        <h2>Как проверить управление</h2>
+        <p>
+          Я разрабатываю Fortress под именем JustLido. В бою можно менять оружие и выбирать момент
+          для усиленного выстрела.
+        </p>
+        <p>
+          Публикация открывается на itch.io. В этой версии портфолио изменена только страница с
+          описанием игры.
+        </p>
+      </article>
+      <h2>Игровой экран</h2>
+      <div class="gallery">
+        <figure>
+          <a href="../assets/fortress-gameplay.webp"
+            ><img
+              alt="Роботы и герой отбивают атаку на крепость среди демонов и вспышек выстрелов."
+              loading="lazy"
+              src="../assets/fortress-gameplay.webp"
+          /></a>
+          <figcaption>
+            <strong>Оборона крепости</strong
+            ><span>Игровой кадр с официальной страницы браузерной демоверсии.</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="links" style="margin-top: 32px">
+        <a class="btn primary" href="https://t.me/CVmorion"
+          >Обсудить похожую задачу
+          <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+            <path
+              d="M3 13 13 3M4 3h9v9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg></a
+        ><a href="../index.html#works" class="textlink">К другим проектам</a>
+      </div>
+    </main>
+    <footer class="footer" id="contact">
+      <div class="wrap">
+        <div class="pair">
+          <div>
+            <h2 id="contact-heading">Обсудим задачу?</h2>
+            <p>
+              Напишите, где сейчас теряется время и что должно получиться в конце. Можно начать с
+              одного примера.
+            </p>
+          </div>
+          <a class="btn" href="https://t.me/CVmorion"
+            >Telegram · @CVmorion
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
+        </div>
+        <div class="pair under">
+          <a href="../index.html#top">Василий Осипов ↑</a><span>Хабаровск · Удалённо</span
+          ><a href="https://github.com/XolldaVeres"
+            >GitHub
+            <svg aria-hidden="true" class="external" width="14" height="14" viewBox="0 0 16 16">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
