@@ -1921,7 +1921,23 @@ const clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>clamp(t)**2*(3-2*clamp(t)),smoo
 const points=[[0,.45,.566],[.012,.394,.623],[.033,.356,.66],[.061,.32,.697],[.099,.296,.689],[.148,.279,.70],[.207,.286,.70],[.27,.298,.702],[.318,.302,.707],[.322,.279,.71],[.363,.286,.704],[.427,.305,.692],[.46,.323,.671],[.469,.339,.653],[.507,.352,.645],[.547,.366,.64],[.581,.368,.64],[.637,.366,.648],[.658,.341,.681],[.70,.242,.778],[.74,.139,.884],[.78,.063,.95],[.831,.024,.98],[1,0,1]];
 let lineL=[],lineR=[],k=1;
 for(let y=0;y<D;y++){let v=y/D;while(k<points.length-1&&v>points[k][0])k++;let a=points[k-1],b=points[k],f=clamp((v-a[0])/(b[0]-a[0]));lineL.push(lerp(a[1],b[1],f));lineR.push(lerp(a[2],b[2],f))}
-function alpha(x,y){let v=y/D,u=x/D,w=.012+.02*(1-smooth(.03,.24,v))+.05*smooth(.62,.85,v);return smooth(lineL[y]-w,lineL[y]+w,u)*(1-smooth(lineR[y]-w,lineR[y]+w,u))*(1-smooth(.716,.974,v))*smooth(0,.021,v)*(1-smooth(.33,.51,Math.abs(u-.5)))}
+// Fine contour of the hair, measured in the original 640px photograph.
+// The wider silhouette below is retained for ears, neck and shoulders.
+const hairOutline=[[0,304,326],[3,300,330],[7,291,340],[12,274,354],[18,250,370],[24,238,388],[32,225,396],[40,214,415],[50,204,421],[60,197,430],[70,192,435],[80,188,439],[90,183,441],[110,183,443],[130,185,444],[150,188,443],[175,192,442],[195,195,455],[205,180,458],[225,182,458]];
+let hairL=[],hairR=[],hi=1;
+for(let y=0;y<D;y++){
+ const v=y/D*640;
+ while(hi<hairOutline.length-1&&v>hairOutline[hi][0])hi++;
+ const a=hairOutline[hi-1],b=hairOutline[hi],t=clamp((v-a[0])/(b[0]-a[0]));
+ hairL[y]=lerp(a[1],b[1],t);hairR[y]=lerp(a[2],b[2],t);
+}
+function hairMatte(x,y){
+ const v=y/D*640,u=x/D*640;
+ if(v>=225)return 1;
+ const edge=smooth(hairL[y]-.7,hairL[y]+3.2,u)*(1-smooth(hairR[y]-3.2,hairR[y]+.7,u));
+ return lerp(edge,1,smooth(205,225,v));
+}
+function alpha(x,y){let v=y/D,u=x/D,w=.012+.02*(1-smooth(.03,.24,v))+.05*smooth(.62,.85,v);return smooth(lineL[y]-w,lineL[y]+w,u)*(1-smooth(lineR[y]-w,lineR[y]+w,u))*(1-smooth(.716,.974,v))*smooth(0,.021,v)*(1-smooth(.33,.51,Math.abs(u-.5)))*hairMatte(x,y)}
 let rand=78236;function rnd(){rand=rand*16807%2147483647;return rand/2147483647}
 let original,particles=[],cinders=[],noise=[],bits=[],t0=0,ready=false,still=false,visible=true,isPaused=false,anim=0,amount=.6,nowT=0,focusAt=-6000,lastTime=0,phase=1,slide=0,px=640,py=530,mouse=0,touch=0,rgb,theme,shade;
 function tone(level,a=1){return 'rgba('+rgb.map((v,i)=>Math.round(Math.min(255,v*level+Math.max(0,level-1.05)*134))).join(',')+','+a+')'}
@@ -1929,10 +1945,10 @@ function prepare(){
  const orig=canvas(D,D),o=orig.getContext('2d');o.drawImage(img,0,0,D,D);original=o.getImageData(0,0,D,D).data;
  let skin=H.createImageData(D,D),pixels=skin.data;
  for(let y=0;y<D;y++)for(let x=0;x<D;x++){const i=4*(y*D+x),a=alpha(x,y);if(!a)continue;
- const l=original[i]*.32+original[i+1]*.57+original[i+2]*.11,u=x/D,v=y/D,fall=1-.33*smooth(.13,.25,Math.abs(u-.5))-.31*smooth(.48,.73,v),gray=Math.max(0,l-7)*1.025,green=(.055*l+6)*smooth(.09,.255,Math.abs(u-.5));
- pixels[i]=((gray*.52+original[i]*.48)*.96-green*.43)*fall;
- pixels[i+1]=((gray*.55+original[i+1]*.45)*1.015+green)*fall;
- pixels[i+2]=((gray*.6+original[i+2]*.4)*.98+green*.43)*fall;pixels[i+3]=255*a}
+ const l=original[i]*.32+original[i+1]*.57+original[i+2]*.11,u=x/D,v=y/D,fall=1-.33*smooth(.13,.25,Math.abs(u-.5))-.31*smooth(.48,.73,v),gray=Math.max(0,l-7)*1.025,green=(.055*l+6)*smooth(.09,.255,Math.abs(u-.5))*smooth(.26,.39,v),edgeShade=lerp(.2,1,lerp(hairMatte(x,y),1,smooth(.28,.35,v)));
+ pixels[i]=((gray*.52+original[i]*.48)*.96-green*.43)*fall*edgeShade;
+ pixels[i+1]=((gray*.55+original[i+1]*.45)*1.015+green)*fall*edgeShade;
+ pixels[i+2]=((gray*.6+original[i+2]*.4)*.98+green*.43)*fall*edgeShade;pixels[i+3]=255*a}
  H.putImageData(skin,x0,y0);
  for(let y=0;y<N;y+=4){noise.push((rnd()-.5)*23+(rnd()>.89?(rnd()-.5)*63:0))}
  for(let y=12;y<D-6;y+=10)for(let x=167;x<D-7;x+=7){
