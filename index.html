@@ -2076,17 +2076,29 @@ const active=new Map(),parts=$$('[data-say]');
 function finish(el){let job=active.get(el);if(!job)return;cancelAnimationFrame(job.id);active.delete(el);el.classList.remove('in-type');el.textContent=job.raw;el.removeAttribute('aria-label')}
 function type(el,duration,elapsed=0){
  finish(el);if(!motion||elapsed>=duration||!el.getClientRects().length)return;
- const raw=el.textContent,letters=Array.from(raw);
- const future=document.createElement('span'),cursor=document.createElement('span'),before=document.createTextNode('');
+ const raw=el.textContent,letters=Array.from(raw),beats=[0];
+ // Pause briefly after punctuation; use the same pace from start to finish.
+ for(let i=0;i<letters.length;i++){
+  const last=letters[i-1]||'',weight=/[.!?…]/.test(last)?2.4:/[,;:—]/.test(last)?1.65:letters[i]===' '?.7:1;
+  beats.push(beats[i]+weight);
+ }
+ const future=document.createElement('span'),cursor=document.createElement('span'),fresh=document.createElement('span'),before=document.createTextNode('');
  let job={id:0,raw};active.set(el,job);el.setAttribute('aria-label',raw);el.classList.add('in-type');
  cursor.className='type-cursor';cursor.setAttribute('aria-hidden','true');future.className='future';future.textContent=raw;future.setAttribute('aria-hidden','true');
- el.replaceChildren(before,cursor,future);
- let start=performance.now()-elapsed,prev=-1;
+ fresh.setAttribute('aria-hidden','true');
+ el.replaceChildren(before,fresh,cursor,future);
+ let start=performance.now()-elapsed,prev=-1,count=0;
  function tick(now){
   const u=Math.min(1,(now-start)/duration);
   if(u>=1||!motion||el.closest('[hidden]'))return finish(el);
-  const a=Math.max(0,Math.floor(letters.length*(u+.013*Math.sin(16*u))));
-  if(a!==prev){before.data=letters.slice(0,a).join('');future.textContent=letters.slice(a).join('');prev=a}
+  const position=u*beats[letters.length];
+  while(count<letters.length&&beats[count+1]<=position)count++;
+  if(count!==prev){
+   before.data=letters.slice(0,Math.max(0,count-1)).join('');
+   fresh.textContent=count?letters[count-1]:'';
+   future.textContent=letters.slice(count).join('');prev=count;
+  }
+  if(count)fresh.style.opacity=String(Math.min(1,.52+(position-beats[count])*duration/beats[letters.length]/130));
   job.id=requestAnimationFrame(tick)
  }
  tick(performance.now())
@@ -2103,17 +2115,21 @@ function intro(replay=false){
  let started=null,i=0;
  const ident=$('#idText'),idLine='Василий Осипов  /  Python-разработчик';
  ident.textContent='';R.classList.remove('identifying');
- const schedule=[[3050,460],[3600,650],[4350,540],[5010,950],[6140,580],[5620,920],[6790,2430],[9350,1710]];
+ const firstStart=9750,firstDuration=Math.max(3600,parts[6].textContent.length*55);
+ const secondStart=firstStart+firstDuration+550,secondDuration=Math.max(2400,parts[7].textContent.length*55);
+ const endAt=secondStart+secondDuration+500;
+ const schedule=[[2800,800],[3700,1020],[4800,900],[5800,1420],[7300,840],[8200,1250],[firstStart,firstDuration],[secondStart,secondDuration]];
+
  function step(now){
   if(run!==bootRun)return;
   if(document.hidden){started=null;bootFrame=requestAnimationFrame(step);return}
   if(started===null)started=now;
   let t=now-started;
-  if(t>840&&t<3720){R.classList.add('identifying');ident.textContent=idLine.slice(0,Math.floor((t-840)/54))}
+  if(t>840&&t<840+idLine.length*92+960){R.classList.add('identifying');ident.textContent=idLine.slice(0,Math.floor((t-840)/92))}
   else R.classList.remove('identifying');
-  if(!motion||t>=11300||scrollY>55)return endIntro();
+  if(!motion||t>=endAt||scrollY>55)return endIntro();
   if(t>1150)R.classList.add('entering');
-  if(t>6200)R.classList.add('locate');
+  if(t>7300)R.classList.add('locate');
   if(t>8950)R.classList.add('connect');
   let f=Math.max(0,Math.min(1,(t-1200)/5900));Portrait.setPhase(f*f*(3-2*f));
   while(i<parts.length&&t>=schedule[i][0]){
@@ -2163,7 +2179,7 @@ const observer=new IntersectionObserver(items=>{
   let e=item.target;
   if(item.isIntersecting&&e.offsetWidth){
    if(animationSeen.has(e))continue;animationSeen.add(e);
-   if(motion&&item.boundingClientRect.top>60)type(e,Math.min(2900,440+e.textContent.length*16));
+   if(motion&&item.boundingClientRect.top>60)type(e,Math.max(760,Math.min(12500,300+e.textContent.length*48)));
   }else if(active.has(e))finish(e)
  }
 },{rootMargin:'0px 0px -3% 0px',threshold:.04});
