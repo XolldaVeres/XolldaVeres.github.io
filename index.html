@@ -3000,7 +3000,11 @@ function openCase(id,button,route=true){
  if(p.demo)demo(p.demo,$('.demo'));
  if(p.lab)labs[id]($('.experiment'));
  if(first)fly(D,r);else if(motion)$('#inside').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:260});
- if(route){try{history[first?'pushState':'replaceState']({caseId:id},'', '#project/'+id)}catch{}}
+ if(route){
+  // Only go back on close when the gallery itself added a history entry.
+  const state=first||history.state?.caseId?{caseId:id}:null;
+  try{history[first?'pushState':'replaceState'](state,'', '#project/'+id)}catch{}
+ }
 }
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
 function displayScale(){
@@ -3041,8 +3045,18 @@ async function closeDialog(d,back=false){
  if(a)await a.finished.catch(()=>{});
  d.close();closing=false;
  if(d===D){
-  $('#inside').replaceChildren();current=null;origin?.focus({preventScroll:true});Portrait.pause(false);
-  if(!back&&location.hash.startsWith('#project/')){if(history.state?.caseId)history.back();else try{history.replaceState(null,'','#works')}catch{}}
+  const card=$('#work-'+current.id);
+  $('#inside').replaceChildren();current=null;Portrait.pause(false);
+  if(!back&&location.hash.startsWith('#project/')&&!history.state?.caseId){
+   // A shared project link might be the first visit to the portfolio.
+   if(card.hidden)filter('all');
+   try{history.replaceState(null,'','#'+card.id)}catch{}
+   card.scrollIntoView({block:'start',behavior:'instant'});
+   card.querySelector('[data-open]')?.focus({preventScroll:true});
+  }else{
+   origin?.focus({preventScroll:true});
+   if(!back&&history.state?.caseId&&location.hash.startsWith('#project/'))history.back();
+  }
  }
  if(d===Z)thumb?.parentElement?.focus({preventScroll:true});
  if(d===S)Portrait.pause(false);
